@@ -1,0 +1,710 @@
+# SPARCd — Personas & User Stories
+
+## Overview
+
+This document presents the user types that SPARCd software is developed for.
+It pairs each persona with one or more **user stories** and the **acceptance
+criteria** that decide when each story is complete.
+
+A real person may fit more than one persona. Real people also do work outside
+what the software touches — for example, reviewing images on the SD card in
+the field and alerting the person in charge about any jaguars or other
+endangered species before hiking back. That surrounding work frames the
+personas but is not itself a software requirement.
+
+## How to read this document
+
+- **Persona** — who the user is, in plain language, for empathy and
+  prioritization. Persona detail is *not* a requirement.
+- **User story** — a single capability, in the form
+  *"As a `<role>`, I want `<goal>`, so that `<benefit>`."* Stories say **what**
+  and **why**, never **how**. The design is free to satisfy a story any way
+  that meets its acceptance criteria.
+- **Acceptance criteria** — the conditions the product owner checks to accept
+  a story as done. Each criterion is binary (pass/fail), testable, and
+  solution-neutral. A story is complete only when **all** of its criteria are
+  met. Negative criteria (what must *not* happen) are included deliberately.
+
+Stories describe needs, not mechanisms. Where the source material assumed a
+mechanism ("send a SPARCd message," "receives an email with a link," "drag
+the species onto the image"), this document restates it as the underlying
+need ("communicate," "is given access," "assign a species") so the solution
+stays open.
+
+Statuses:
+
+- Stories under **Primary personas** are agreed and drive current work.
+- Stories under **Draft candidate personas** are provisional — flagged
+  `DRAFT` so they get a second review before they're treated as agreed.
+- **Misuse cases & security requirements** describe actors we do *not* build
+  features for; their "acceptance criteria" are protections the system must
+  guarantee.
+
+---
+
+## Primary personas
+
+### Field Worker — Frank
+
+Frank loves the outdoors and likes to travel and hike. He may be away from
+internet service for days at a time. He hikes to the cameras he is
+responsible for, swaps SD cards and batteries, checks that each camera is
+working, and makes any fixes needed. Some of his cameras sit in areas with
+endangered species, and he is anxious about accidentally exposing their
+locations.
+
+**Story F1 — Upload a batch of images once back online**
+
+> As a field worker, I want to upload the images from an SD card after I
+> regain internet access, so that the captured data enters the system for
+> identification.
+
+Acceptance criteria:
+- Given a set of images from one SD card, when the upload completes, then all
+  images from that batch are stored and retrievable in the target collection.
+- The upload can be started without a continuous connection during capture —
+  no network is required until Frank chooses to upload.
+- A batch that only partially transfers is not presented as a completed
+  upload.
+
+**Story F2 — Identify the location of each SD card's images**
+
+> As a field worker, I want to specify which camera location each SD card came
+> from during upload, so that every image is tied to the correct place.
+
+Acceptance criteria:
+- Given the upload step, when Frank assigns a location, then he can choose
+  only from locations valid for the collection he is uploading to.
+- The upload cannot be finalized until every batch has a location assigned.
+- After upload, each image's stored location matches the one Frank assigned.
+
+**Story F3 — Announce that new data is ready to be tagged**
+
+> As a field worker, I want to let the identification team know that new
+> images have been uploaded, so that the species in them get identified
+> promptly.
+
+Acceptance criteria:
+- Given a completed upload, when it finishes, then the people responsible for
+  identifying that collection can see that new, untagged data is available.
+- The announcement identifies at least the collection, location(s), image
+  count, and upload date.
+- An upload that fails or is abandoned does not announce new data.
+
+**Story F4 — Never expose the location of endangered species**
+
+> As a field worker, I want confidence that uploading images of endangered
+> species will not reveal where those species are, so that I don't put the
+> animals — or myself — at risk of unwanted attention.
+
+Acceptance criteria:
+- Given images of a species designated as sensitive, when they are uploaded,
+  then their precise location is not visible to anyone outside the authorized
+  members of that collection.
+- Precise sensitive-species locations do not appear in any export, report, or
+  view accessible to unauthorized users.
+- If Frank is unsure whether a location will be protected, the system makes
+  the protection state of his upload clear to him before he commits to it.
+- A change that would expose a previously protected location cannot happen
+  silently.
+
+*(Story F4 is the legitimate-user counterpart to the poacher and malicious-actor
+misuse cases below; the protections are specified there in adversarial terms.)*
+
+---
+
+### Species Identifier 1 — Anita
+
+Anita maintains one or more cameras like Frank, but she is in the field for
+only a day and typically visits one camera at a time. She prefers to identify
+the species in her images before she uploads anything.
+
+**Story A1 — Identify species before uploading**
+
+> As a species identifier, I want to tag the species in my images before I
+> upload them, so that the images and their identifications enter the system
+> together in one pass.
+
+Acceptance criteria:
+- Given images that are not yet uploaded, when Anita tags species on them,
+  then those tags are retained without requiring a network connection.
+- When she uploads, the resulting data includes both the images and the
+  species tags she assigned — no separate, later tagging step is required.
+- If she uploads without tagging some images, those images are still accepted
+  and are simply marked as untagged.
+
+**Story A2 — Specify the camera location while uploading**
+
+> As a species identifier, I want to state which camera location my images
+> came from as I upload them, so that the identifications are tied to the
+> right place.
+
+Acceptance criteria:
+- Given the upload step, when Anita assigns a location, then she can choose
+  only locations valid for her collection.
+- The upload cannot be finalized until the batch has a location assigned.
+- After upload, the stored location matches what she assigned.
+
+---
+
+### Species Identifier 2 — Alice
+
+Alice lives in a rural area with slow, unreliable internet. She identifies
+species first, then wants to upload overnight without babysitting the
+connection. If an upload ultimately fails, she wants to retry it to the same
+destination as before.
+
+**Story AL1 — Uploads survive an unreliable connection**
+
+> As a species identifier on unreliable internet, I want an interrupted upload
+> to continue on its own when the connection returns, so that overnight
+> uploads finish without my attention.
+
+Acceptance criteria:
+- Given an upload interrupted by a dropped connection, when connectivity
+  returns, then the upload continues without Alice restarting it manually.
+- Data already transferred and verified is not sent again on continuation.
+- Alice can leave the upload unattended and find it either completed or
+  clearly resumable in the morning — never in a silent, stuck state.
+
+**Story AL2 — Retry a failed upload to the same destination**
+
+> As a species identifier, I want to retry a failed upload to the same
+> destination as the previous attempt, so that I don't create duplicate or
+> misplaced uploads.
+
+Acceptance criteria:
+- Given an upload that ultimately failed, when Alice retries it, then the
+  retry targets the same collection and location as the original attempt.
+- When the retry completes, the destination contains exactly one upload — no
+  duplicates and no leftover partial data from the failed attempt.
+- Retrying does not require Alice to re-enter the location or re-identify
+  species she already tagged.
+
+---
+
+### Species Identifier 3 — Harold
+
+Harold can't hike to cameras but is happy to review large numbers of images.
+He identifies species in new uploads and confirms species already identified
+in existing uploads. He works on a small screen and needs to zoom to catch
+everything. When he finishes, he wants to tell the camera's maintainer what
+he did and anything notable he found, and he has ideas for new features and
+species that he wants to get to the admins.
+
+**Story H1 — Examine images closely to catch every species**
+
+> As a species identifier, I want to zoom into and out of an image, so that I
+> can spot species that are small, distant, or partly hidden.
+
+Acceptance criteria:
+- Given an image, when Harold zooms in, then detail becomes clearly legible
+  well beyond the fit-to-screen size, and he can move around the enlarged
+  image.
+- Zooming and panning remain responsive on a small, low-powered laptop.
+- Moving to another image does not carry over a confusing zoom state from the
+  previous one.
+
+**Story H2 — Identify species in new uploads**
+
+> As a species identifier, I want to assign species to images in a new upload,
+> so that the upload's data becomes usable for analysis.
+
+Acceptance criteria:
+- Given an untagged image, when Harold assigns one or more species, then those
+  identifications are saved and visible to others with access.
+- An image can carry more than one species when more than one is present.
+- His identifications are attributed to him.
+
+**Story H3 — Confirm species already identified in existing uploads**
+
+> As a species identifier, I want to review and confirm identifications that
+> already exist on an upload, so that prior work is validated rather than
+> redone.
+
+Acceptance criteria:
+- Given an image that already has identifications, when Harold opens it, then
+  the existing species and counts are shown to him.
+- He can confirm, correct, or remove an existing identification.
+- A confirmation or correction records that a review took place and by whom.
+
+**Story H4 — Tell the maintainer the work is done and share findings**
+
+> As a species identifier, I want to communicate to the camera's maintainer
+> that I've finished identifying an upload and note anything interesting, so
+> that they know the status and learn what was found.
+
+Acceptance criteria:
+- Given a completed identification pass, when Harold communicates completion,
+  then the relevant maintainer receives the message with the upload
+  identified.
+- He can include free-text notes about notable findings.
+- The maintainer can tell which upload the message refers to.
+
+**Story H5 — Propose new features and species to the admins**
+
+> As a contributor, I want to communicate suggestions for new features and new
+> species to the administrators, so that my ideas are considered.
+
+Acceptance criteria:
+- Given an idea, when Harold submits it, then it reaches the administrators in
+  a form they can review and respond to.
+- He can tell whether his suggestion was received.
+- A suggestion is not silently discarded.
+
+---
+
+### Species Identifier 4 — Hans
+
+Hans has no time for the field but likes to review images in the evening. He
+isn't confident with the species, especially at odd angles or when only part
+of an animal is visible. A more expert teammate helps with the hard cases:
+Hans flags a difficult image, the expert identifies it, and lets Hans know
+what it was.
+
+**Story HA1 — Ask a specific person for help on a difficult image**
+
+> As a less-experienced identifier, I want to ask a designated expert for help
+> with a specific image I can't identify, so that difficult images still get
+> classified correctly.
+
+Acceptance criteria:
+- Given an image Hans can't identify, when he requests help, then the expert
+  he asks is directed to that exact image.
+- The request conveys which image needs attention without Hans having to
+  describe it manually.
+- Hans can tell that his request was sent.
+
+**Story HA2 — Receive the expert's answer**
+
+> As a less-experienced identifier, I want to learn what species the expert
+> assigned, so that I understand the identification and can continue.
+
+Acceptance criteria:
+- Given a resolved help request, when the expert has identified the image,
+  then Hans is informed of the result and can see the identification on the
+  image.
+- The identification is attributed to the expert, not to Hans.
+- Hans can tell the difference between a request that is still open and one
+  that has been answered.
+
+**Story HA3 (expert side) — Classify an image sent by a teammate**
+
+> As an expert helper, I want to be taken straight to an image a teammate
+> flagged and assign the correct species, so that I can resolve hard cases
+> quickly.
+
+Acceptance criteria:
+- Given a help request, when the expert opens it, then they land on the exact
+  image in question, able to examine it closely.
+- The expert can assign the correct species to that image.
+- When the expert finishes, the requester is notified of the outcome.
+
+---
+
+### Lead — Todd
+
+Todd is a project leader. He maintains cameras and identifies species like the
+others, but he also supports other volunteers with their cameras, locations,
+and SPARCd questions, and he manages the collections his team is responsible
+for.
+
+**Story T1 — Access the collections his team is responsible for**
+
+> As a lead, I want access to all collections my team is responsible for, so
+> that I can review and correct their data.
+
+Acceptance criteria:
+- Given the collections his team owns, when Todd opens any of them, then he
+  can view and correct their data.
+- He cannot access or alter collections outside his team's responsibility.
+- A correction he makes is attributed to him.
+
+**Story T2 — Manage who can access his team's collections**
+
+> As a lead, I want to add and remove users on my team's collections and
+> change their permissions, so that the right people have the right access as
+> the team changes.
+
+Acceptance criteria:
+- Given a collection he leads, when Todd adds a user, then that user gains the
+  access Todd granted, and when he removes a user, that user loses access.
+- When Todd changes a user's permission level, the user's abilities change to
+  match.
+- Todd cannot change users or permissions on collections he does not lead.
+
+**Story T3 — Help volunteers with their questions and issues**
+
+> As a lead, I want to communicate with volunteers about their cameras,
+> locations, and SPARCd issues, so that I can help them resolve problems.
+
+Acceptance criteria:
+- Given a volunteer's question, when Todd responds, then the volunteer
+  receives his reply and can tell it concerns their issue.
+- Todd can reference the specific collection, location, or upload in question.
+- A conversation's history is available to both parties.
+
+---
+
+### Reporter — Francine
+
+Francine reports the work done to a sponsoring organization. She runs reports
+on that organization's collections to show the work and its results, spanning
+both legacy data and more recent data. Her reports must be clear, concise,
+presentable, and include images alongside their location and species data.
+
+**Story FR1 — Report on a sponsor's collections**
+
+> As a reporter, I want to run a report over the collections belonging to a
+> sponsoring organization, so that I can show that sponsor the work done and
+> the results.
+
+Acceptance criteria:
+- Given an organization and a scope, when Francine runs a report, then it
+  summarizes the work done (such as effort and volume) and the results (such
+  as species observed) for that organization's collections.
+- The report can only be run against collections Francine is authorized to
+  report on.
+- Running a report does not modify any data.
+
+**Story FR2 — Combine legacy and recent data in one report**
+
+> As a reporter, I want a report to draw on both legacy and recent data, so
+> that I can present the organization's current focus across its full history.
+
+Acceptance criteria:
+- Given a date range or focus that spans legacy and recent data, when Francine
+  runs the report, then results from both eras are included and comparable.
+- The report does not silently omit data from either era.
+- Where legacy and recent data differ in shape, the report reconciles them so
+  the reader isn't misled.
+
+**Story FR3 — Produce a clear, presentable report with imagery**
+
+> As a reporter, I want reports that look good and pair images with their
+> location and species data, so that sponsors get a clear, concise, credible
+> picture.
+
+Acceptance criteria:
+- Given a completed report, when Francine shares it, then it presents cleanly —
+  no truncated tables, broken images, or overflowing layout.
+- Representative images appear alongside their associated location and species
+  data.
+- Sensitive-species locations are not exposed in a report unless the report's
+  audience is authorized to see them.
+
+---
+
+### Administrator — Jorge
+
+Jorge maintains SPARCd. He configures species and locations, adds collections,
+assigns and changes collection owners as people come and go, fixes user
+configurations, troubleshoots, and sometimes performs actions on a user's
+behalf while helping them. He responds to messages as needed and relies on
+documentation and a chain of command.
+
+**Story J1 — Configure species and locations**
+
+> As an administrator, I want to configure the species list and the locations,
+> so that identifiers and field workers have the correct options to choose
+> from.
+
+Acceptance criteria:
+- Given the configuration, when Jorge adds, edits, or retires a species or a
+  location, then the change is reflected in the choices users see.
+- A change does not corrupt or lose existing data that referenced the prior
+  configuration.
+- Jorge can designate a species or location as sensitive so that its precise
+  location is protected (supports Frank's F4).
+
+**Story J2 — Add collections and manage their owners**
+
+> As an administrator, I want to add collections and assign or change their
+> owners, so that the system reflects who is responsible as people move in and
+> out.
+
+Acceptance criteria:
+- Given a new collection, when Jorge creates it and assigns an owner, then
+  that owner gains ownership access to it.
+- When Jorge reassigns ownership, the previous owner's ownership ends and the
+  new owner's begins.
+- A collection is never left without a valid owner as a result of a change.
+
+**Story J3 — Fix user configurations and act on a user's behalf**
+
+> As an administrator, I want to correct a user's configuration and, when
+> helping them, perform actions on their behalf, so that I can resolve their
+> problems directly.
+
+Acceptance criteria:
+- Given a misconfigured user, when Jorge corrects their configuration, then
+  the user's access and settings reflect the correction.
+- When Jorge acts on a user's behalf, the action is recorded as having been
+  performed by Jorge for that user.
+- Acting on a user's behalf does not require knowing or capturing that user's
+  credentials.
+
+**Story J4 — Respond to incoming messages**
+
+> As an administrator, I want to see and respond to messages directed to
+> administrators, so that user questions and suggestions get answered.
+
+Acceptance criteria:
+- Given messages addressed to admins, when Jorge opens his queue, then he can
+  see them and tell which are unanswered.
+- When he responds, the sender receives his reply.
+- A message is not lost or marked handled without a response.
+
+---
+
+### Outside Expert — Jane
+
+Jane is an outside expert on the birds of Southern Arizona and is not
+affiliated with the project. She wants to lend her expertise but has no time
+to learn a new system, and she only wants to identify hard-to-identify birds.
+She is contacted with a way to open a page that lets her mark the birds and
+give each a Latin name, and she wants a simple confirmation when she's done.
+
+**Story JN1 — Contribute identifications without joining the system**
+
+> As an outside expert, I want to identify flagged images without creating an
+> account or learning the full system, so that I can contribute my expertise
+> with minimal friction.
+
+Acceptance criteria:
+- Given a request for her help, when Jane follows it, then she reaches a
+  focused page showing the images that need her expertise, with no account
+  creation, install, or training required.
+- She can indicate each bird in an image and record its Latin name.
+- The page presents only what she needs for this task and nothing more.
+
+**Story JN2 — Submit and get confirmation**
+
+> As an outside expert, I want to submit my identifications and receive a
+> clear confirmation, so that I know my contribution was received.
+
+Acceptance criteria:
+- Given her completed identifications, when Jane submits them, then they are
+  recorded against the correct images and attributed to her as an outside
+  expert.
+- When she submits, she receives a clear acknowledgement that her work was
+  received.
+- If her means of access has expired, she is shown a clear way to get a fresh
+  one rather than a dead end or an error.
+
+---
+
+## Draft candidate personas
+
+> **DRAFT — needs a second review.** These personas extend SPARCd toward eDNA
+> workflows and toward the people and organizations around the project. Their
+> goals are inferred from short prompts, so the stories and acceptance
+> criteria below are provisional and should be validated with real users
+> before they're treated as agreed. Names are placeholders.
+
+### eDNA Collector — Dana `DRAFT`
+
+Dana collects environmental-DNA samples in the field, analogous to a field
+worker but producing samples rather than images.
+
+**Story E1 — Record a sample with where and when it was taken `DRAFT`**
+
+> As an eDNA collector, I want to record each sample together with its
+> location and collection time, so that later analysis is tied to the right
+> place and moment.
+
+Acceptance criteria:
+- Given a sample, when Dana records it, then its location and collection time
+  are captured with it.
+- Sample records can be created without a live connection in the field.
+- A sample without a location is flagged rather than silently accepted.
+
+### eDNA Uploader — Elias `DRAFT`
+
+Elias uploads eDNA data or lab results into a collection, analogous to the
+image uploader.
+
+**Story E2 — Upload eDNA data into the right collection `DRAFT`**
+
+> As an eDNA uploader, I want to upload eDNA data and results into a specific
+> collection, so that they sit alongside the related field and image data.
+
+Acceptance criteria:
+- Given eDNA data, when Elias uploads it, then it is stored in the collection
+  he selected and is retrievable there.
+- Each uploaded result stays associated with the sample it came from.
+- A partial or failed upload is not presented as complete.
+
+### eDNA Interpreter — Mara `DRAFT`
+
+Mara interprets eDNA results — turning lab output into statements about what
+was present.
+
+**Story E3 — Interpret eDNA results in context `DRAFT`**
+
+> As an eDNA interpreter, I want to review eDNA results alongside their sample
+> location and time, so that I can draw sound conclusions about what was
+> present.
+
+Acceptance criteria:
+- Given a set of eDNA results, when Mara reviews them, then she can see each
+  result with its sample's location and time.
+- She can record an interpretation that is attributed to her and linked to the
+  underlying results.
+- Her interpretation does not overwrite the raw results.
+
+### Agency Partner (Evaluator) — Raj `DRAFT`
+
+Raj represents an agency considering SPARCd for their own citizen-science
+project and wants to evaluate whether it fits.
+
+**Story P1 — Evaluate SPARCd for a new project `DRAFT`**
+
+> As an agency partner, I want to explore what SPARCd does and how it would
+> serve my own project, so that I can decide whether to adopt it.
+
+Acceptance criteria:
+- Given an interest in SPARCd, when Raj looks for evaluation information, then
+  he can understand its capabilities without needing production access to
+  another organization's live data.
+- He can tell what adopting SPARCd would involve for his own project.
+- Evaluation does not expose any real collection's sensitive data to him.
+
+### Source-Code Contributor — Sam `DRAFT`
+
+Sam is a developer who wants to contribute code to the SPARCd software project.
+
+**Story P2 — Contribute code to the project `DRAFT`**
+
+> As a prospective contributor, I want to understand how to build, run, and
+> contribute to SPARCd, so that I can submit improvements.
+
+Acceptance criteria:
+- Given the project's public materials, when Sam follows them, then he can set
+  up the software and understand how to propose a change.
+- The path for submitting a contribution and how it's reviewed is discoverable.
+- Contributing does not require access to sensitive production data.
+
+### Individual Donor — Grace `DRAFT`
+
+Grace is a private individual who wants to contribute money to the project.
+
+**Story P3 — Contribute money as an individual `DRAFT`**
+
+> As an individual supporter, I want a clear way to donate to the project, so
+> that I can help fund its work.
+
+Acceptance criteria:
+- Given an intent to donate, when Grace looks for how, then she finds a clear,
+  trustworthy way to contribute.
+- She receives confirmation that her contribution was received.
+- She can understand, at least in general terms, what the project does with
+  support.
+
+### NGO Partner — Nadia `DRAFT`
+
+Nadia represents an NGO that might fund or partner with the project.
+
+**Story P4 — Explore funding or partnership `DRAFT`**
+
+> As an NGO representative, I want to understand partnership and funding
+> options and the project's impact, so that I can decide whether to engage.
+
+Acceptance criteria:
+- Given an interest in partnering, when Nadia seeks information, then she can
+  find how to engage and what the project has achieved.
+- She can reach the right people to discuss a partnership.
+- Impact information she's shown does not expose sensitive-species locations.
+
+---
+
+## Misuse cases & security requirements
+
+> These describe actors the system must defend against or account for — **not**
+> users we build features for. Each "story" is a misuse case; its acceptance
+> criteria are protections the system must guarantee. Together these back
+> Frank's Story F4 and the location-protection criteria elsewhere.
+>
+> **Flag for review:** the source list groups *law enforcement* and *border
+> patrol* with hostile actors. Some of these may in reality be legitimate
+> oversight stakeholders rather than threats. They are represented here as
+> security considerations per the current instruction; confirm their intended
+> treatment before acting on it.
+
+### Poacher / would-be hunter of endangered species
+
+**Misuse case M1 — Locating endangered species in order to harm them**
+
+> As someone who wants to hunt endangered species, I would try to use SPARCd's
+> data to discover where those species are.
+
+Security requirements (acceptance criteria):
+- Precise locations of species designated as sensitive are never visible to
+  unauthorized users — in any view, export, report, or shared artifact.
+- Location information cannot be recovered indirectly (for example, from image
+  metadata, file paths, or aggregated results) by an unauthorized user.
+- Granting someone access to identify or view images does not, by itself, grant
+  them precise sensitive-species locations unless they are explicitly
+  authorized.
+- Removing a sensitive designation, or exposing a protected location, cannot
+  happen silently or without appropriate authorization.
+
+### Disgruntled or malicious actor
+
+**Misuse case M2 — Damaging, corrupting, or exfiltrating data**
+
+> As a malicious or disgruntled person, I would try to destroy, alter, or leak
+> the project's data, or disrupt its operation.
+
+Security requirements (acceptance criteria):
+- A user cannot read, modify, or delete data in collections they are not
+  authorized for.
+- Original uploaded data cannot be destroyed or silently overwritten; changes
+  are traceable to who made them.
+- A single compromised or malicious account cannot expose sensitive-species
+  locations beyond that account's authorized scope.
+- Attempts to act outside granted permissions are refused, not partially
+  honored.
+
+### Law-enforcement / oversight actor `REVIEW`
+
+**Consideration M3 — Protecting endangered species through oversight**
+
+> A law-enforcement or oversight actor may seek assurance that endangered
+> species are protected, and may in some circumstances seek access to data.
+
+Security requirements / questions to resolve (acceptance criteria):
+- Any access granted to an external oversight actor is scoped, authorized, and
+  recorded — the same protection rules apply as to any other user.
+- The system can demonstrate that sensitive-species locations are protected
+  without exposing those locations.
+- **Open question:** whether this actor is a supported stakeholder with a
+  defined access path, or purely an external party to be treated like any
+  other unauthorized user. Resolve before building anything for this role.
+
+### Border patrol `REVIEW`
+
+**Consideration M4 — External party operating in the same areas**
+
+> Border-patrol activity may intersect the areas where cameras and sensitive
+> species are located.
+
+Security requirements / questions to resolve (acceptance criteria):
+- No special, unauthorized access to collection data or sensitive-species
+  locations exists for this actor.
+- **Open question:** the source lists this actor without a stated goal.
+  Clarify what need, risk, or interaction (if any) is intended before writing
+  requirements for it.
+
+---
+
+## Open items
+
+- **`DRAFT` candidate personas** (eDNA trio, agency partner, contributor,
+  donor, NGO): validate goals and criteria with real users before agreeing
+  them.
+- **`REVIEW` actors** (law enforcement, border patrol): confirm whether they
+  are threats, stakeholders, or out of scope.
+- **Sensitive-location protection** (F4, J1, M1–M2, and the report/partner
+  criteria) recurs across personas and likely warrants a single, explicit
+  protection policy that all stories reference.
