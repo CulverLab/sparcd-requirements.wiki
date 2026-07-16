@@ -720,3 +720,8 @@ Security requirements / questions to resolve (acceptance criteria):
 - **Sensitive-location protection** (F4, J1, M1–M2, and the report/partner
   criteria) recurs across personas and likely warrants a single, explicit
   protection policy that all stories reference.
+- ** Group these Users***: I think we have different groups of users here. Some are
+  camera/SPARCd oriented, some are Grant provider related (of that's the right term), and
+  some are project support only (financial, other). With the "bad actors" I think that
+  there may be another group or two with those users as well: trying to do harm, trying to
+  do their job (and not clear on what's appropriate?), and maybe opportunists?
