@@ -696,6 +696,18 @@ Security requirements / questions to resolve (acceptance criteria):
   Clarify what need, risk, or interaction (if any) is intended before writing
   requirements for it.
 
+### Competing Coworker `REVIEW`
+
+> Coworker, with technical know-how, in same or different organization that's trying to get an advantage in a
+> competitive environment, or performing a "favor" for another party.
+
+Security requirements / questions to resolve (acceptance criteria):
+- Taking advantage of coworker leaving their application/browser open.
+- Has used SPARCd for their own and unrelated project and is familiar with the system.
+- Uses built-in application or system tools to quickly dump sensitive location and species
+  data, that's already loaded in the application, onto an external memory source (or takes a photo
+  of the data)
+
 ---
 
 ## Open items
