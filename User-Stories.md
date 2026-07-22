@@ -364,7 +364,8 @@ Acceptance criteria:
 Todd is a project leader. He maintains cameras and identifies species like the
 others, but he also supports other volunteers with their cameras, locations,
 and SPARCd questions, and he manages the collections his team is responsible
-for.
+for. [**Chris - Question: is Todd the owner of collections or can it be others and**
+**Todd can assign owners?**]
 
 **Story T1 — Access the collections his team is responsible for**
 
@@ -563,8 +564,11 @@ Acceptance criteria:
 Acceptance criteria:
 - Given messages addressed to admins, when Jorge opens his queue, then he can
   see them and tell which are unanswered.
-- When he responds, the sender receives his reply.
+- When he responds, the sender receives his reply as do other users the email is addressed to.
 - A message is not lost or marked handled without a response.
+- A message can be forwarded to another user to answer; the original sender receives
+  the reply as well as Jorge
+- A message can have additional users added on a reply or forwarding
 
 ---
 
@@ -588,6 +592,7 @@ Acceptance criteria:
   creation, install, or training required.
 - She can indicate each bird in an image and record its Latin name.
 - The page presents only what she needs for this task and nothing more.
+- Her submission is added to the species list with the image
 
 **Story JN2 — Submit and get confirmation**
 
@@ -824,7 +829,7 @@ Security requirements / questions to resolve (acceptance criteria):
 ## Open items
 
 - **`DRAFT` candidate personas** (eDNA trio, agency partner, contributor,
-  donor, NGO): validate goals and criteria with real users before agreeing
+  donor, NGO, others): validate goals and criteria with real users before agreeing
   them.
 - **`REVIEW` actors** (law enforcement, border patrol): confirm whether they
   are threats, stakeholders, or out of scope.
