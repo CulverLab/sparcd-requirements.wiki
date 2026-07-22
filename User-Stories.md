@@ -61,11 +61,14 @@ locations.
 
 Acceptance criteria:
 - Given a set of images from one SD card, when the upload completes, then all
-  images from that batch are stored and retrievable in the target collection.
+  images from that batch are stored in and retrievable from the target collection.
 - The upload can be started without a continuous connection during capture —
-  no network is required until Frank chooses to upload.
+  no network is required until Frank chooses to upload. [**Chris - this needs clarification**]
 - A batch that only partially transfers is not presented as a completed
   upload.
+- Has a clear indicator when offline and unable to upload images
+- Is able to restart an incomplete upload starting where it left off
+- Uploads only the image files on the SD card
 
 **Story F2 — Identify the location of each SD card's images**
 
@@ -88,8 +91,11 @@ Acceptance criteria:
 - Given a completed upload, when it finishes, then the people responsible for
   identifying that collection can see that new, untagged data is available.
 - The announcement identifies at least the collection, location(s), image
-  count, and upload date.
-- An upload that fails or is abandoned does not announce new data.
+  count, and upload date and name.
+- The announcement doesn't include any sensitive data such as location
+- The announcement can optionally include notes from the field worker
+- An upload that fails, is abandoned, or is otherwise incomplete does not announce
+  new data.
 
 **Story F4 — Never expose the location of endangered species**
 
@@ -100,12 +106,13 @@ Acceptance criteria:
 Acceptance criteria:
 - Given images of a species designated as sensitive, when they are uploaded,
   then their precise location is not visible to anyone outside the authorized
-  members of that collection.
+  members of that collection. [**Chris - we also may not want to show the location to**
+  **members of the collection that are just tagging images (and others?)**]
 - Precise sensitive-species locations do not appear in any export, report, or
   view accessible to unauthorized users.
 - If Frank is unsure whether a location will be protected, the system makes
   the protection state of his upload clear to him before he commits to it.
-- A change that would expose a previously protected location cannot happen
+- Any change that would expose a previously protected location cannot happen
   silently.
 
 *(Story F4 is the legitimate-user counterpart to the poacher and malicious-actor
@@ -116,7 +123,8 @@ misuse cases below; the protections are specified there in adversarial terms.)*
 ### Species Identifier 1 — Anita
 
 Anita maintains one or more cameras like Frank, but she is in the field for
-only a day and typically visits one camera at a time. She prefers to identify
+only a day and typically visits one camera at a time. She has the same stories as
+_Field Worker - Frank_, plus she prefers to identify
 the species in her images before she uploads anything.
 
 **Story A1 — Identify species before uploading**
@@ -152,7 +160,9 @@ Acceptance criteria:
 Alice lives in a rural area with slow, unreliable internet. She identifies
 species first, then wants to upload overnight without babysitting the
 connection. If an upload ultimately fails, she wants to retry it to the same
-destination as before.
+destination as before. She has the same stories as _Field Worker - Frank_ and as
+_Species Identifier 1 — Anita_ with the addition of having an unreliable internet
+connection.
 
 **Story AL1 — Uploads survive an unreliable connection**
 
@@ -164,8 +174,8 @@ Acceptance criteria:
 - Given an upload interrupted by a dropped connection, when connectivity
   returns, then the upload continues without Alice restarting it manually.
 - Data already transferred and verified is not sent again on continuation.
-- Alice can leave the upload unattended and find it either completed or
-  clearly resumable in the morning — never in a silent, stuck state.
+- Alice can leave the upload unattended and in the morning finds it is still
+  uploading, has completed, or is clearly resumable — never in a silent, stuck state.
 
 **Story AL2 — Retry a failed upload to the same destination**
 
@@ -187,10 +197,11 @@ Acceptance criteria:
 
 Harold can't hike to cameras but is happy to review large numbers of images.
 He identifies species in new uploads and confirms species already identified
-in existing uploads. He works on a small screen and needs to zoom to catch
+in existing uploads, or through AI. He works on a small screen and needs to zoom and pan to catch
 everything. When he finishes, he wants to tell the camera's maintainer what
 he did and anything notable he found, and he has ideas for new features and
-species that he wants to get to the admins.
+species that he wants to get to the admins. [**Chris - this last part of the sentence**
+**can be a separate user**]
 
 **Story H1 — Examine images closely to catch every species**
 
@@ -302,6 +313,52 @@ Acceptance criteria:
 
 ---
 
+### Species Identifier 5 — AI `DRAFT`
+
+As an AI I want to identify species automatically as well as identifying images
+that have no species. When images are uploaded, I want to try and identify what's
+in the images with a configurable percentage of confidence. Once an image has its species
+identified (or lack thereof) I want to have my findings made available to humans and other
+for processes for verification and other purposes
+
+**Story AI1 - notified of one or more images to process**
+
+> As an trained AI I want to know when an image needs to be processed and to queue
+> that image to the end of the processing queue
+
+Acceptance criteria:
+- Receiving a message identifying the image to be processed. The message contains
+  all the information needed to access and process the image
+- The image's information is appended to a work queue
+
+**Story AI2 - process an image**
+
+> As a trained AI I want to access an image, process it, and store found species and counts (if any)
+> associated with that image in a way that's available to humans. I also want to notify
+> humans if there's a problem with the image
+
+Acceptance criteria:  
+- The image can be accessed and processed
+- If a species passes the threshold of confidence, it is considered found. If no species
+  pass the threshold of confidence, that is noted as well
+- I will accumulate a count of each found species as well (e.g.: 12 cotamundi)
+- I can store my findings, along with image identification, in a way that can be accessed by
+  humans and other processes
+- I want to also store my identifying information as part of the results so that it's easy to
+  identify what AI processed the image
+
+**Story AI3 - sensitive species**
+
+> As part of identifying any species in images, I am aware of sensitive species and will treat
+> any found sensitive species in a different manner
+
+Acceptance criteria:  
+- Once I have identified a sensitive species I will indicate it as such when saving my findings
+- I will notify registered users that I have found at least one sensitive species and include
+  information on what image and what species
+
+---
+
 ### Lead — Todd
 
 Todd is a project leader. He maintains cameras and identifies species like the
@@ -344,11 +401,38 @@ Acceptance criteria:
 - Todd can reference the specific collection, location, or upload in question.
 - A conversation's history is available to both parties.
 
+**Story T4 — Keep track of meaningful changes to collections `DRAFT`**
+
+> As a lead, I need to know when there's a new upload in a collection I'm responsible
+> for, or when a collection has newly completed species identification, as well as when
+> a collection location is changed, or, completed uploads are modified. This will allow
+> me to keep track of what my teammates are doing, allowing me to make changes as needed,
+> as well as being able to assign new work as necessary.
+
+Acceptance criteria:
+- I receive a message when a new upload is completed in one of my collections
+- I receive a message when an upload has failed that identifies the user attempting the
+  upload as well as other relevant information
+- I receive a message when an upload has had all its images species classified
+- I receive a message when a formerly completed upload has its location changed or species
+  modified for one or more images
+
+**Story T5 — Moving uploads between collections `DRAFT`**
+
+> As a lead I need to be able to move uploads between collections I have access to. I may need
+  to move an upload because it was uploaded to the wrong collection, or it no longer applies to
+  the collection it was originally uploaded into.
+
+Acceptance criteria:
+- I am able to move uploads between collections
+- The stored collection-related information is updated in any JSON, CSV, and other files, to 
+  match the new collection
+
 ---
 
-### Reporter — Francine
+### Reporter 1 — Francine
 
-Francine reports the work done to a sponsoring organization. She runs reports
+Francine reports the work done to a sponsoring organization. She runs PDF reports
 on that organization's collections to show the work and its results, spanning
 both legacy data and more recent data. Her reports must be clear, concise,
 presentable, and include images alongside their location and species data.
@@ -357,15 +441,21 @@ presentable, and include images alongside their location and species data.
 
 > As a reporter, I want to run a report over the collections belonging to a
 > sponsoring organization, so that I can show that sponsor the work done and
-> the results.
+> the results. Some sensitive data such as exact location coordinates should not be included in the
+  report. Other sensitive data, such as sensitive species and their counts needs to be
+  included for the report to have meaning.
 
 Acceptance criteria:
-- Given an organization and a scope, when Francine runs a report, then it
+- Given an organization and a scope, when Francine runs a report, it
   summarizes the work done (such as effort and volume) and the results (such
   as species observed) for that organization's collections.
 - The report can only be run against collections Francine is authorized to
   report on.
 - Running a report does not modify any data.
+- Francine is able to include sensitive data, that would normally be excluded, on a
+  case-by-case basis into the report. Including additional sensitive data is only
+  valid for the current report; subsequent reports do not include it unless it's
+  explicitly specified for that subsequent report
 
 **Story FR2 — Combine legacy and recent data in one report**
 
@@ -392,6 +482,27 @@ Acceptance criteria:
   data.
 - Sensitive-species locations are not exposed in a report unless the report's
   audience is authorized to see them.
+
+---
+
+### Reporter 2 — Boris `DRAFT`###
+
+Boris is presenting the status of his project to stake holders. He knows that
+he will be asked many questions that dive down into the details of the project.
+He needs a report that allows him to dive down into the data in a dynamic way
+as questions are asked.
+
+**Story BO1 - Exported data**
+
+> To generate the report, Boris needs to have the raw data collected as well as
+> have access to images to include in the report. He can then load the data into a
+> database and use a third-party tool to generate the report he wants
+
+Acceptance criteria:
+- Boris can run a report that exports the species, counts, locations, and images that
+  are of interest as one or more CSV files
+- Boris can access the images in the report in an easy to see fashion,
+  view images in a larger format, and download the images he selects
 
 ---
 
