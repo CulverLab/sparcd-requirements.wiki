@@ -40,6 +40,9 @@ Statuses:
   features for; their "acceptance criteria" are protections the system must
   guarantee.
 
+
+`NOTE`: Add criterion parameters to this document. Add criterion values to each story that has been finalized.
+
 ---
 
 ## Primary personas
