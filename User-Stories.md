@@ -777,6 +777,18 @@ Acceptance criteria:
 - He can tell what adopting SPARCd would involve for his own project.
 - Evaluation does not expose any real collection's sensitive data to him.
 
+---
+
+### Trainer 1 - `DRAFT`
+
+I train people on how to use the software around uploading data, identifying species, and reporting
+
+### Trainer 2 - `DRAFT`
+
+I train people on how to follow the procedures for collecting and processing data
+
+---
+
 ### Source-Code Contributor — Sam `DRAFT`
 
 Sam is a developer who wants to contribute code to the SPARCd software project.
