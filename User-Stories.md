@@ -340,7 +340,8 @@ Acceptance criteria:
 
 ### Species Identifier 6 - 
 
-Change timestamp
+Change timestamps that are incorrect on images - need to be able to select image sets to change and
+also perform on all images in an upload
 
 ---
 
@@ -353,11 +354,42 @@ Untagged images on upload - inform user and allow to fix images without species
 ### Species Identifier 8 -
 
 Need to clean up data: 
-
+- Need to be able to clean up species names, locations, duplicates
 
 ---
 
-### Species Identifier 7 — AI `DRAFT`
+### Species Identifier 9 -
+
+A restricted species is tagged and an automatic notification is sent to authority of the species
+
+---
+
+### Species Identifier 10 -
+
+I want to get notifications when specific species I've identified have been tagged within a geofence but not get
+specific location or other sensitive information (date is OK)
+
+Is there a minimum sized geofence that needs to be specified - larger than a mountain range?
+
+---
+
+### Species Identifier 11 -
+
+Super quick, reliable, way to upload images and get them up onto the backend storage without identifying species.
+
+Have internet speed checks for reference point & have a list of what to do and not to do
+
+---
+
+### Species Identifier 12 -
+
+Can start attaching data that's in Survey123 to images
+
+Able to see EXIF data about images (e.g.: the camera manufacturer). Add these EXIF data fields to query parameters
+
+---
+
+### Species Identifier 1X — AI `DRAFT`
 
 As an AI I want to identify species automatically as well as identifying images
 that have no species. When images are uploaded, I want to try and identify what's
@@ -548,6 +580,13 @@ Acceptance criteria:
   are of interest as one or more CSV files
 - Boris can access the images in the report in an easy to see fashion,
   view images in a larger format, and download the images he selects
+
+---
+
+### Reporter 3 - Download images
+
+When downloading images using Java, same named images overwrite each other.
+When using the current website, the folder structure avoids the Java issue but makes it hard to navigate and see images
 
 ---
 
