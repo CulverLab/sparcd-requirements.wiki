@@ -315,17 +315,49 @@ Acceptance criteria:
 
 ###Species Identifier 5 - Paula
 
-> When I come back from picking up an SD card with many images that have no species
-> on it, I want to be able to assign all the images to a single species and then review
-> images individually and change the species as needed. I also want to be able to select
-> multiple individual images and assign one species to them.
+When I come back from picking up an SD card with many images that have no species
+on it, I want to be able to assign all the images to a single species and then review
+images individually and change the species as needed. I also want to be able to select
+multiple individual images and assign one species to them.
+
+**Story PA1 - assign single species to selected images**
+
+> Paula wants to select images onscreen and assign a single species to those images.
 
 Acceptance criteria:
-- 
+- Select single, multiple, all images for updating
+- Uses typical means to assign a species to all selected images
+- Only updates images without species **by default**. Notifications when one or more selected images already has a
+  species.
+- When the default is overridden, when an image already has Test or Ghost, the new species replaces those.
+  Otherwise the species is added to the list of existing species.
+- When the default is overridden, unknown species ID can be combined with other not-Ghost, not-Test species
+- When the default is overridden, when an image already has a species and Ghost or Test is the species to assign,
+  the user is notified and allowed to override the restriction and replace all species with Test or Ghost for that
+  image
 
 ---
 
-### Species Identifier 6 — AI `DRAFT`
+### Species Identifier 6 - 
+
+Change timestamp
+
+---
+
+### Species Identifier 7 -
+
+Untagged images on upload - inform user and allow to fix images without species
+
+---
+
+### Species Identifier 8 -
+
+Need to clean up data: 
+
+
+---
+
+### Species Identifier 7 — AI `DRAFT`
 
 As an AI I want to identify species automatically as well as identifying images
 that have no species. When images are uploaded, I want to try and identify what's
