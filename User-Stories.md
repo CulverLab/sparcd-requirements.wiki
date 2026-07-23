@@ -25,11 +25,11 @@ personas but is not itself a software requirement.
   solution-neutral. A story is complete only when **all** of its criteria are
   met. Negative criteria (what must *not* happen) are included deliberately.
 
-Stories describe needs, not mechanisms. Where the source material assumed a
-mechanism ("send a SPARCd message," "receives an email with a link," "drag
-the species onto the image"), this document restates it as the underlying
-need ("communicate," "is given access," "assign a species") so the solution
-stays open.
+Stories describe needs, not mechanisms. We are avoiding using solution-specific terminology such as
+("send a SPARCd message," "receives an email with a link," "drag
+the species onto the image") and restating them to identify the underlying
+need ("communicate," "is given access," "assign a species") so the specific solutions
+stay open.
 
 Statuses:
 
@@ -44,7 +44,7 @@ Statuses:
 
 ## Primary personas
 
-### Field Worker — Frank
+### Field Worker 1 — Frank
 
 Frank loves the outdoors and likes to travel and hike. He may be away from
 internet service for days at a time. He hikes to the cameras he is
@@ -117,6 +117,13 @@ Acceptance criteria:
 
 *(Story F4 is the legitimate-user counterpart to the poacher and malicious-actor
 misuse cases below; the protections are specified there in adversarial terms.)*
+
+---
+
+### Field Worker 2 - 
+
+Checking camera: have an easy way to review images for environmental concerns, night photos, too many pictures,
+move cameras. Have a reference sheet to review steps
 
 ---
 
@@ -389,10 +396,10 @@ Able to see EXIF data about images (e.g.: the camera manufacturer). Add these EX
 
 ---
 
-### Species Identifier 1X — AI `DRAFT`
+### Species Identifier 13 — AI `DRAFT`
 
 As an AI I want to identify species automatically as well as identifying images
-that have no species. When images are uploaded, I want to try and identify what's
+that have no species. When, or before, images are uploaded, I want to try and identify what's
 in the images with a configurable percentage of confidence. Once an image has its species
 identified (or lack thereof) I want to have my findings made available to humans and other
 for processes for verification and other purposes
@@ -432,6 +439,7 @@ Acceptance criteria:
 - Once I have identified a sensitive species I will indicate it as such when saving my findings
 - I will notify registered users that I have found at least one sensitive species and include
   information on what image and what species
+
 
 ---
 
