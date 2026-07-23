@@ -313,7 +313,19 @@ Acceptance criteria:
 
 ---
 
-### Species Identifier 5 — AI `DRAFT`
+###Species Identifier 5 - Paula
+
+> When I come back from picking up an SD card with many images that have no species
+> on it, I want to be able to assign all the images to a single species and then review
+> images individually and change the species as needed. I also want to be able to select
+> multiple individual images and assign one species to them.
+
+Acceptance criteria:
+- 
+
+---
+
+### Species Identifier 6 — AI `DRAFT`
 
 As an AI I want to identify species automatically as well as identifying images
 that have no species. When images are uploaded, I want to try and identify what's
