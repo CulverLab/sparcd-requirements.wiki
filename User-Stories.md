@@ -123,10 +123,27 @@ misuse cases below; the protections are specified there in adversarial terms.)*
 
 ---
 
-### Field Worker 2 - 
+### Field Worker 2 - Clementine
+~~Checking camera: have an easy way to review images for environmental concerns, night photos, too many pictures,
+move cameras. Have a reference sheet to review steps~~
 
-Checking camera: have an easy way to review images for environmental concerns, night photos, too many pictures,
-move cameras. Have a reference sheet to review steps
+Clementine is a former researcher and has a interest in following the best practices
+as a trail camera maintainer. She additionally like to look at the images to get
+a preview of the species captures as well as to see if anything is preventing the
+camera from getting the best images possible.
+
+#### Story F1 — Check images at camera site
+
+> As a former researcher I want to be able to easily review images using a standard
+> criteria to determine what I've captured is within operational parameters.
+
+Acceptance criteria:
+- Able to easily glance at images to catch issues
+- Have a standard operational parameters document to reference
+- The document has parameters for environmental concerns to be aware of and how to remedy. eg: grass in front of camera
+- The document has parameters for image counts that indicate issues with the camera's configuration. eg: no night images
+- The document has parameters for image frame that indicate camera position should change. eg: not all of a jaguar is captured
+- The document has parameters for when a camera position should be moved to improve detections. eg: the camera is mounted too high
 
 ---
 
@@ -348,42 +365,108 @@ Acceptance criteria:
 
 ---
 
-### Species Identifier 6 - 
+### Species Identifier 6 - Maude `DRAFT`
 
-Change timestamps that are incorrect on images - need to be able to select image sets to change and
-also perform on all images in an upload
+Maude has an old camera that has begun acting up and changes the timestamp not more than once a month and
+the camera is in the field for multiple months.
+
+**NOTE:** trail cameras usually place a timestamp on the actual image image itself (changes pixels).
+Changing the pixel data that represents the timestamp is not part of this. Changing EXIF data to correct
+the timestamp is within scope.
+
+> Maude wants to be able to select affected images and change the timestamp of the images before they
+> are uploaded to storage. She also wants to be able to correct the timestamps of uploads that hadn't
+> been caught before upload.
+
+#### Story MAU1 — Change timestamp on images
+
+> I want to change the timestamp for selected images, and sometimes for all images.
+
+Acceptance criteria:
+- Able to easily select consecutive groups of images that will have their incorrect timestamp
+  adjusted
+- Able to adjust the timestamp for all selected images using the earliest selected image's timestamp
+  as the reference point
+- Apply the adjustment to all the selected images and have not only the image's EXIF data adjusted, but
+  also have any derived data adjusted (such as CAMTRAP data)
+---
+
+### Species Identifier 7 - Mabel `DRAFT`
+
+Mabel likes tagging images before upload. She tags images within one upload in small groups before saving
+the changes and taking a break. Sometimes images are skipped and don't have at least one species identified
+when she performs the upload.
+
+She applies the same workflow when asked to tag the upload from another person. She will occasionally
+indicate an upload is complete, even though some images are not tagged with species
+
+#### Story MAB1 — Notification of incomplete tagging
+
+> Mabel wants to be notified that there are images which haven't been tagged with species when I reach
+> a "done" point.
+
+Acceptance criteria:
+- All images in an upload are checked for completeness before they can be uploaded or otherwise marked
+  as being completed.
+- User is able to filter images to only include untagged images
+- Use is able to tag images filtered-in and have another completeness check made upon request
 
 ---
 
-### Species Identifier 7 -
-
-Untagged images on upload - inform user and allow to fix images without species
-
----
-
-### Species Identifier 8 -
+### Species Identifier 8 - Gomez `TODO`
 
 Need to clean up data: 
 - Need to be able to clean up species names, locations, duplicates
 
 ---
 
-### Species Identifier 9 -
+### Species Identifier 9 - Hector `DRAFT`
 
-A restricted species is tagged and an automatic notification is sent to authority of the species
+Hector is responsible for tagging images in an area where endangered species have historically been
+found. There has been turnover of senior staff and he's not always sure who to contact when an
+endangered species is found. When he tags an endangered species he wants an automatic notification to be sent to the
+correct authoritative users of the system. To compound the issue, he's on several projects that use the same
+image for differing needs: each group wants to know when a species they are interested in gets tagged. Hector
+has trouble keeping track of who needs what and wants to go back to just worrying about tagging the images and
+not worrying about notifying the correct people.
+
+#### Story HEC1 — Notify the correct people of endangered species images
+
+> I want an automatic notice to be sent out to the correct people whenever I tag an endangered
+> species. I want the notice to include all the information needed to access the image(s) without
+> having to contact me for that information.
+
+Acceptance criteria:
+- When an endangered species is tagged, the correct people are notified
+- The tagger doesn't need to worry about which species are considered endangered
+- The notified people have all the information they need to access the correct image(s) without
+  violating any collections' permissions
 
 ---
 
-### Species Identifier 10 -
+### Species Identifier 10 - Zoidberg `DRAFT`
 
-I want to get notifications when specific species I've identified have been tagged within a geofence but not get
-specific location or other sensitive information (date is OK)
+Zoidberg loves seeing images of the different owls captured by trail cameras. He wants to get
+notifications whenever an image with an owl has been tagged.
 
-Is there a minimum sized geofence that needs to be specified - larger than a mountain range?
+#### Story ZOI1 — Get notified when an species is found in an image
+
+> I want to get notifications when any image has an owl identified. I want to be able to
+> download that image to add to my collection.
+
+Acceptance criteria:
+- Able to specify a species to get notifications on
+- Specifies a mandatory geofence for the area of interest
+- The geofence is sufficiently large that it can't be used to target a single location
+- Able to specify multiple geofences per species
+- Receives notification when an image is tagged
+- Is able to access the image with all location information stripped. [Perhaps a PNG?]
+
+**NOTES:** What us the minimum sized geofence that can be specified: Larger than a mountain range? Number of square miles?
 
 ---
 
-### Species Identifier 11 -
+### Species Identifier 11 - Chang `TODO`
 
 Super quick, reliable, way to upload images and get them up onto the backend storage without identifying species.
 
@@ -391,7 +474,7 @@ Have internet speed checks for reference point & have a list of what to do and n
 
 ---
 
-### Species Identifier 12 -
+### Species Identifier 12 - Chad `TODO`
 
 Can start attaching data that's in Survey123 to images
 
@@ -594,10 +677,25 @@ Acceptance criteria:
 
 ---
 
-### Reporter 3 - Download images
+### Reporter 3 - Jake - Download images `DRAFT`
 
-When downloading images using Java, same named images overwrite each other.
-When using the current website, the folder structure avoids the Java issue but makes it hard to navigate and see images
+When Jake downloads from a query he wants them all to live in a single folder.
+
+_HISTORY_: When downloading images using Java, same named images overwrite each other.
+When using the current website (at the time of writing), the folder structure avoids the
+Java issue but makes it hard to navigate and see all the images.
+
+#### Story JA1 - Download query images
+
+> Jake has refined and run a query that has the exact data he's been requested to provide.
+> He needs to check the images to make sure each image contains the species of interest and
+> has not been mis-identified.
+
+Acceptance criteria:
+- Able to easily and quickly download query-result images
+- Able to see the images in a single folder for easy review
+- Each image has enough information to make it easy to refer back to the report and its upload
+  origin
 
 ---
 
@@ -936,6 +1034,8 @@ Security requirements / questions to resolve (acceptance criteria):
 
 ## Open items
 
+- **`TODO` candidate personas**: need to be fleshed out
+  them.
 - **`DRAFT` candidate personas** (eDNA trio, agency partner, contributor,
   donor, NGO, others): validate goals and criteria with real users before agreeing
   them.
