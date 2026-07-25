@@ -51,11 +51,11 @@ This keeps all relevant cases near each other for easy reference.
 
 ### Upload Images - Case 1: New upload only
 
-A volunteer want to upload the images available in a folder to their collection on their
-project's storage. They want ongoing status of the upload as it progresses and notification when
-it's completed (successful or not). The upload should be as fast as possible and the images are
-placed in an new and correctly named folder. If the upload fails, they should be prompted to
-retry the upload or to cancel.
+A volunteer (user) wants to upload the images available in a folder to their collection on the
+project's online S3-type storage. They want ongoing status of the upload as it progresses and notification when
+it's completed (successful or not). The upload should be as fast as possible with the images being
+placed in the correct folder, and the folder updated as needed. If the upload fails, the user should be
+prompted to retry the upload or to cancel the upload.
 
 **Stakeholders**
 - Volunteers that maintain cameras
