@@ -56,7 +56,7 @@ working, and makes any fixes needed. Some of his cameras sit in areas with
 endangered species, and he is anxious about accidentally exposing their
 locations.
 
-**Story F1 — Upload a batch of images once back online**
+#### Story F1 — Upload a batch of images once back online
 
 > As a field worker, I want to upload the images from an SD card after I
 > regain internet access, so that the captured data enters the system for
@@ -73,7 +73,7 @@ Acceptance criteria:
 - Is able to restart an incomplete upload starting where it left off
 - Uploads only the image files on the SD card
 
-**Story F2 — Identify the location of each SD card's images**
+#### Story F2 — Identify the location of each SD card's images
 
 > As a field worker, I want to specify which camera location each SD card came
 > from during upload, so that every image is tied to the correct place.
@@ -84,7 +84,7 @@ Acceptance criteria:
 - The upload cannot be finalized until every batch has a location assigned.
 - After upload, each image's stored location matches the one Frank assigned.
 
-**Story F3 — Announce that new data is ready to be tagged**
+#### Story F3 — Announce that new data is ready to be tagged
 
 > As a field worker, I want to let the identification team know that new
 > images have been uploaded, so that the species in them get identified
@@ -100,7 +100,7 @@ Acceptance criteria:
 - An upload that fails, is abandoned, or is otherwise incomplete does not announce
   new data.
 
-**Story F4 — Never expose the location of endangered species**
+#### Story F4 — Never expose the location of endangered species
 
 > As a field worker, I want confidence that uploading images of endangered
 > species will not reveal where those species are, so that I don't put the
@@ -137,7 +137,7 @@ only a day and typically visits one camera at a time. She has the same stories a
 _Field Worker - Frank_, plus she prefers to identify
 the species in her images before she uploads anything.
 
-**Story A1 — Identify species before uploading**
+#### Story A1 — Identify species before uploading
 
 > As a species identifier, I want to tag the species in my images before I
 > upload them, so that the images and their identifications enter the system
@@ -151,7 +151,7 @@ Acceptance criteria:
 - If she uploads without tagging some images, those images are still accepted
   and are simply marked as untagged.
 
-**Story A2 — Specify the camera location while uploading**
+#### Story A2 — Specify the camera location while uploading
 
 > As a species identifier, I want to state which camera location my images
 > came from as I upload them, so that the identifications are tied to the
@@ -174,7 +174,7 @@ destination as before. She has the same stories as _Field Worker - Frank_ and as
 _Species Identifier 1 — Anita_ with the addition of having an unreliable internet
 connection.
 
-**Story AL1 — Uploads survive an unreliable connection**
+#### Story AL1 — Uploads survive an unreliable connection
 
 > As a species identifier on unreliable internet, I want an interrupted upload
 > to continue on its own when the connection returns, so that overnight
@@ -187,7 +187,7 @@ Acceptance criteria:
 - Alice can leave the upload unattended and in the morning finds it is still
   uploading, has completed, or is clearly resumable — never in a silent, stuck state.
 
-**Story AL2 — Retry a failed upload to the same destination**
+#### Story AL2 — Retry a failed upload to the same destination**
 
 > As a species identifier, I want to retry a failed upload to the same
 > destination as the previous attempt, so that I don't create duplicate or
@@ -213,7 +213,7 @@ he did and anything notable he found, and he has ideas for new features and
 species that he wants to get to the admins. [**Chris - this last part of the sentence**
 **can be a separate user**]
 
-**Story H1 — Examine images closely to catch every species**
+#### Story H1 — Examine images closely to catch every species
 
 > As a species identifier, I want to zoom into and out of an image, so that I
 > can spot species that are small, distant, or partly hidden.
@@ -226,7 +226,7 @@ Acceptance criteria:
 - Moving to another image does not carry over a confusing zoom state from the
   previous one.
 
-**Story H2 — Identify species in new uploads**
+#### Story H2 — Identify species in new uploads
 
 > As a species identifier, I want to assign species to images in a new upload,
 > so that the upload's data becomes usable for analysis.
@@ -237,7 +237,7 @@ Acceptance criteria:
 - An image can carry more than one species when more than one is present.
 - His identifications are attributed to him.
 
-**Story H3 — Confirm species already identified in existing uploads**
+#### Story H3 — Confirm species already identified in existing uploads
 
 > As a species identifier, I want to review and confirm identifications that
 > already exist on an upload, so that prior work is validated rather than
@@ -249,7 +249,7 @@ Acceptance criteria:
 - He can confirm, correct, or remove an existing identification.
 - A confirmation or correction records that a review took place and by whom.
 
-**Story H4 — Tell the maintainer the work is done and share findings**
+#### Story H4 — Tell the maintainer the work is done and share findings
 
 > As a species identifier, I want to communicate to the camera's maintainer
 > that I've finished identifying an upload and note anything interesting, so
@@ -262,7 +262,7 @@ Acceptance criteria:
 - He can include free-text notes about notable findings.
 - The maintainer can tell which upload the message refers to.
 
-**Story H5 — Propose new features and species to the admins**
+#### Story H5 — Propose new features and species to the admins
 
 > As a contributor, I want to communicate suggestions for new features and new
 > species to the administrators, so that my ideas are considered.
@@ -283,7 +283,7 @@ of an animal is visible. A more expert teammate helps with the hard cases:
 Hans flags a difficult image, the expert identifies it, and lets Hans know
 what it was.
 
-**Story HA1 — Ask a specific person for help on a difficult image**
+#### Story HA1 — Ask a specific person for help on a difficult image
 
 > As a less-experienced identifier, I want to ask a designated expert for help
 > with a specific image I can't identify, so that difficult images still get
@@ -296,7 +296,7 @@ Acceptance criteria:
   describe it manually.
 - Hans can tell that his request was sent.
 
-**Story HA2 — Receive the expert's answer**
+#### Story HA2 — Receive the expert's answer
 
 > As a less-experienced identifier, I want to learn what species the expert
 > assigned, so that I understand the identification and can continue.
@@ -309,7 +309,7 @@ Acceptance criteria:
 - Hans can tell the difference between a request that is still open and one
   that has been answered.
 
-**Story HA3 (expert side) — Classify an image sent by a teammate**
+#### Story HA3 (expert side) — Classify an image sent by a teammate
 
 > As an expert helper, I want to be taken straight to an image a teammate
 > flagged and assign the correct species, so that I can resolve hard cases
@@ -330,7 +330,7 @@ on it, I want to be able to assign all the images to a single species and then r
 images individually and change the species as needed. I also want to be able to select
 multiple individual images and assign one species to them.
 
-**Story PA1 - assign single species to selected images**
+#### Story PA1 - assign single species to selected images
 
 > Paula wants to select images onscreen and assign a single species to those images.
 
@@ -407,7 +407,7 @@ in the images with a configurable percentage of confidence. Once an image has it
 identified (or lack thereof) I want to have my findings made available to humans and other
 for processes for verification and other purposes
 
-**Story AI1 - notified of one or more images to process**
+#### Story AI1 - notified of one or more images to process
 
 > As an trained AI I want to know when an image needs to be processed and to queue
 > that image to the end of the processing queue
@@ -417,7 +417,7 @@ Acceptance criteria:
   all the information needed to access and process the image
 - The image's information is appended to a work queue
 
-**Story AI2 - process an image**
+#### Story AI2 - process an image
 
 > As a trained AI I want to access an image, process it, and store found species and counts (if any)
 > associated with that image in a way that's available to humans. I also want to notify
@@ -433,7 +433,7 @@ Acceptance criteria:
 - I want to also store my identifying information as part of the results so that it's easy to
   identify what AI processed the image
 
-**Story AI3 - sensitive species**
+#### Story AI3 - sensitive species
 
 > As part of identifying any species in images, I am aware of sensitive species and will treat
 > any found sensitive species in a different manner
@@ -454,7 +454,7 @@ and SPARCd questions, and he manages the collections his team is responsible
 for. [**Chris - Question: is Todd the owner of collections or can it be others and**
 **Todd can assign owners?**]
 
-**Story T1 — Access the collections his team is responsible for**
+#### Story T1 — Access the collections his team is responsible for
 
 > As a lead, I want access to all collections my team is responsible for, so
 > that I can review and correct their data.
@@ -465,7 +465,7 @@ Acceptance criteria:
 - He cannot access or alter collections outside his team's responsibility.
 - A correction he makes is attributed to him.
 
-**Story T2 — Manage who can access his team's collections**
+#### Story T2 — Manage who can access his team's collections
 
 > As a lead, I want to add and remove users on my team's collections and
 > change their permissions, so that the right people have the right access as
@@ -478,7 +478,7 @@ Acceptance criteria:
   match.
 - Todd cannot change users or permissions on collections he does not lead.
 
-**Story T3 — Help volunteers with their questions and issues**
+#### Story T3 — Help volunteers with their questions and issues
 
 > As a lead, I want to communicate with volunteers about their cameras,
 > locations, and SPARCd issues, so that I can help them resolve problems.
@@ -489,7 +489,7 @@ Acceptance criteria:
 - Todd can reference the specific collection, location, or upload in question.
 - A conversation's history is available to both parties.
 
-**Story T4 — Keep track of meaningful changes to collections `DRAFT`**
+#### Story T4 — Keep track of meaningful changes to collections `DRAFT`
 
 > As a lead, I need to know when there's a new upload in a collection I'm responsible
 > for, or when a collection has newly completed species identification, as well as when
@@ -505,7 +505,7 @@ Acceptance criteria:
 - I receive a message when a formerly completed upload has its location changed or species
   modified for one or more images
 
-**Story T5 — Moving uploads between collections `DRAFT`**
+#### Story T5 — Moving uploads between collections `DRAFT`
 
 > As a lead I need to be able to move uploads between collections I have access to. I may need
   to move an upload because it was uploaded to the wrong collection, or it no longer applies to
@@ -525,7 +525,7 @@ on that organization's collections to show the work and its results, spanning
 both legacy data and more recent data. Her reports must be clear, concise,
 presentable, and include images alongside their location and species data.
 
-**Story FR1 — Report on a sponsor's collections**
+#### Story FR1 — Report on a sponsor's collections
 
 > As a reporter, I want to run a report over the collections belonging to a
 > sponsoring organization, so that I can show that sponsor the work done and
@@ -545,7 +545,7 @@ Acceptance criteria:
   valid for the current report; subsequent reports do not include it unless it's
   explicitly specified for that subsequent report
 
-**Story FR2 — Combine legacy and recent data in one report**
+#### Story FR2 — Combine legacy and recent data in one report
 
 > As a reporter, I want a report to draw on both legacy and recent data, so
 > that I can present the organization's current focus across its full history.
@@ -557,7 +557,7 @@ Acceptance criteria:
 - Where legacy and recent data differ in shape, the report reconciles them so
   the reader isn't misled.
 
-**Story FR3 — Produce a clear, presentable report with imagery**
+#### Story FR3 — Produce a clear, presentable report with imagery
 
 > As a reporter, I want reports that look good and pair images with their
 > location and species data, so that sponsors get a clear, concise, credible
@@ -580,7 +580,7 @@ he will be asked many questions that dive down into the details of the project.
 He needs a report that allows him to dive down into the data in a dynamic way
 as questions are asked.
 
-**Story BO1 - Exported data**
+#### Story BO1 - Exported data
 
 > To generate the report, Boris needs to have the raw data collected as well as
 > have access to images to include in the report. He can then load the data into a
@@ -609,7 +609,7 @@ configurations, troubleshoots, and sometimes performs actions on a user's
 behalf while helping them. He responds to messages as needed and relies on
 documentation and a chain of command.
 
-**Story J1 — Configure species and locations**
+#### Story J1 — Configure species and locations
 
 > As an administrator, I want to configure the species list and the locations,
 > so that identifiers and field workers have the correct options to choose
@@ -623,7 +623,7 @@ Acceptance criteria:
 - Jorge can designate a species or location as sensitive so that its precise
   location is protected (supports Frank's F4).
 
-**Story J2 — Add collections and manage their owners**
+#### Story J2 — Add collections and manage their owners
 
 > As an administrator, I want to add collections and assign or change their
 > owners, so that the system reflects who is responsible as people move in and
@@ -636,7 +636,7 @@ Acceptance criteria:
   new owner's begins.
 - A collection is never left without a valid owner as a result of a change.
 
-**Story J3 — Fix user configurations and act on a user's behalf**
+#### Story J3 — Fix user configurations and act on a user's behalf
 
 > As an administrator, I want to correct a user's configuration and, when
 > helping them, perform actions on their behalf, so that I can resolve their
@@ -650,7 +650,7 @@ Acceptance criteria:
 - Acting on a user's behalf does not require knowing or capturing that user's
   credentials.
 
-**Story J4 — Respond to incoming messages**
+#### Story J4 — Respond to incoming messages
 
 > As an administrator, I want to see and respond to messages directed to
 > administrators, so that user questions and suggestions get answered.
@@ -674,7 +674,7 @@ to learn a new system, and she only wants to identify hard-to-identify birds.
 She is contacted with a way to open a page that lets her mark the birds and
 give each a Latin name, and she wants a simple confirmation when she's done.
 
-**Story JN1 — Contribute identifications without joining the system**
+#### Story JN1 — Contribute identifications without joining the system
 
 > As an outside expert, I want to identify flagged images without creating an
 > account or learning the full system, so that I can contribute my expertise
@@ -688,7 +688,7 @@ Acceptance criteria:
 - The page presents only what she needs for this task and nothing more.
 - Her submission is added to the species list with the image
 
-**Story JN2 — Submit and get confirmation**
+#### Story JN2 — Submit and get confirmation
 
 > As an outside expert, I want to submit my identifications and receive a
 > clear confirmation, so that I know my contribution was received.
@@ -717,7 +717,7 @@ Acceptance criteria:
 Dana collects environmental-DNA samples in the field, analogous to a field
 worker but producing samples rather than images.
 
-**Story E1 — Record a sample with where and when it was taken `DRAFT`**
+#### Story E1 — Record a sample with where and when it was taken `DRAFT`
 
 > As an eDNA collector, I want to record each sample together with its
 > location and collection time, so that later analysis is tied to the right
@@ -734,7 +734,7 @@ Acceptance criteria:
 Elias uploads eDNA data or lab results into a collection, analogous to the
 image uploader.
 
-**Story E2 — Upload eDNA data into the right collection `DRAFT`**
+#### Story E2 — Upload eDNA data into the right collection `DRAFT`
 
 > As an eDNA uploader, I want to upload eDNA data and results into a specific
 > collection, so that they sit alongside the related field and image data.
@@ -750,7 +750,7 @@ Acceptance criteria:
 Mara interprets eDNA results — turning lab output into statements about what
 was present.
 
-**Story E3 — Interpret eDNA results in context `DRAFT`**
+#### Story E3 — Interpret eDNA results in context `DRAFT`
 
 > As an eDNA interpreter, I want to review eDNA results alongside their sample
 > location and time, so that I can draw sound conclusions about what was
@@ -768,7 +768,7 @@ Acceptance criteria:
 Raj represents an agency considering SPARCd for their own citizen-science
 project and wants to evaluate whether it fits.
 
-**Story P1 — Evaluate SPARCd for a new project `DRAFT`**
+#### Story P1 — Evaluate SPARCd for a new project `DRAFT`
 
 > As an agency partner, I want to explore what SPARCd does and how it would
 > serve my own project, so that I can decide whether to adopt it.
@@ -796,7 +796,7 @@ I train people on how to follow the procedures for collecting and processing dat
 
 Sam is a developer who wants to contribute code to the SPARCd software project.
 
-**Story P2 — Contribute code to the project `DRAFT`**
+#### Story P2 — Contribute code to the project `DRAFT`
 
 > As a prospective contributor, I want to understand how to build, run, and
 > contribute to SPARCd, so that I can submit improvements.
@@ -811,7 +811,7 @@ Acceptance criteria:
 
 Grace is a private individual who wants to contribute money to the project.
 
-**Story P3 — Contribute money as an individual `DRAFT`**
+#### Story P3 — Contribute money as an individual `DRAFT`
 
 > As an individual supporter, I want a clear way to donate to the project, so
 > that I can help fund its work.
@@ -823,11 +823,11 @@ Acceptance criteria:
 - She can understand, at least in general terms, what the project does with
   support.
 
-### NGO Partner — Nadia `DRAFT`
+### Story P4 - NGO Partner — Nadia `DRAFT`
 
 Nadia represents an NGO that might fund or partner with the project.
 
-**Story P4 — Explore funding or partnership `DRAFT`**
+#### Story P5 — Explore funding or partnership `DRAFT`
 
 > As an NGO representative, I want to understand partnership and funding
 > options and the project's impact, so that I can decide whether to engage.
@@ -855,7 +855,7 @@ Acceptance criteria:
 
 ### Poacher / would-be hunter of endangered species
 
-**Misuse case M1 — Locating endangered species in order to harm them**
+#### Misuse case M1 — Locating endangered species in order to harm them
 
 > As someone who wants to hunt endangered species, I would try to use SPARCd's
 > data to discover where those species are.
@@ -873,7 +873,7 @@ Security requirements (acceptance criteria):
 
 ### Disgruntled or malicious actor
 
-**Misuse case M2 — Damaging, corrupting, or exfiltrating data**
+#### Misuse case M2 — Damaging, corrupting, or exfiltrating data
 
 > As a malicious or disgruntled person, I would try to destroy, alter, or leak
 > the project's data, or disrupt its operation.
@@ -890,7 +890,7 @@ Security requirements (acceptance criteria):
 
 ### Law-enforcement / oversight actor `REVIEW`
 
-**Consideration M3 — Protecting endangered species through oversight**
+#### Consideration M3 — Protecting endangered species through oversight
 
 > A law-enforcement or oversight actor may seek assurance that endangered
 > species are protected, and may in some circumstances seek access to data.
@@ -906,7 +906,7 @@ Security requirements / questions to resolve (acceptance criteria):
 
 ### Border patrol `REVIEW`
 
-**Consideration M4 — External party operating in the same areas**
+#### Consideration M4 — External party operating in the same areas
 
 > Border-patrol activity may intersect the areas where cameras and sensitive
 > species are located.
@@ -919,6 +919,8 @@ Security requirements / questions to resolve (acceptance criteria):
   requirements for it.
 
 ### Competing Coworker `REVIEW`
+
+#### Consideration M5 - Bad coworker
 
 > Coworker, with technical know-how, in same or different organization that's trying to get an advantage in a
 > competitive environment, or performing a "favor" for another party.
