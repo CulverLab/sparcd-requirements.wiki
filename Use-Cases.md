@@ -18,25 +18,86 @@ The term "Image" and "image" are used in singular and plural forms. This term in
 
 ## How to read this document
 
-**Use Case** - describes the interaction between the actor's request and the system that handles the request, along with the goals of the request. When a use case actor is acting on behalf of someone else, the actor description should include this. For example, "Upload images on behalf of someone with a slow internet connection", or, "tagging species in images for users that are not able to".
+**Use Case** - describes the interaction between the actor's request and the system that
+handles the request, along with the goals of the request. When a use case actor is acting
+on behalf of someone else, the actor description should include this. For example,
+"Upload images on behalf of someone with a slow internet connection", or, 
+"tagging species in images for users that are not able to".
 
-**Stakeholders** - list any actors that have an interest in the specific use case and provide a brief explanation on their interest. For example: Team Leads want to know when an upload has completed or had failed X number of times.
+**Stakeholders** - list any actors that have an interest in the specific use case and provide
+a brief explanation on their interest. For example: Team Leads want to know when an upload has
+completed or had failed X number of times.
 
-**Steps** - describes each of the interactions between the Actor and the System including any decisions that need to be made, and the effects of those decisions.
+**Steps** - describes each of the interactions between the Actor and the System including any
+decisions that need to be made, and the effects of those decisions.
 
-**Story** - optional: contains one or two paragraphs informally describing what happens or information that doesn't fit elsewhere.
+**Story** - optional: contains one or two paragraphs informally describing what happens or
+information that doesn't fit elsewhere.
 
-In SPARCd there are several broad categories of Use Cases: upload images, tagging images with species, etc. When these are broken up into several Use Cases they will be clearly identified by "Case 1", ..., "Case n", with later cases having a higher number. If the current case is an extension of a previous case, that case will be stated and an link to the in-document case made available.
+**User Story References** - links to relevant sections of User Stories along with a very short
+description of what the link represents. eg: 
 
-For document maintainers: New types of use cases get added to the end of the document. Cases that are parts of a larger case get added after the current last case for that part. This keeps all relevant cases near each other for easy reference.
+In SPARCd there are several broad categories of Use Cases: upload images, tagging images with
+species, etc. When these are broken up into several Use Cases they will be clearly identified
+by "Case 1", ..., "Case n", with later cases having a higher number. If the current case is an
+extension of a previous case, that case will be stated and an link to the in-document case made
+available.
+
+_For document maintainers:_ New types of use cases get added to the end of the document.
+Cases that are parts of a larger case get added after the current last case for that part.
+This keeps all relevant cases near each other for easy reference.
 
 # Use Cases
 
 ### Upload Images - Case 1: New upload only
 
-A volunteer want to upload the images available in a folder to their collection on their project's storage. They want ongoing status of the upload as it progresses and notification when it's completed (successful or not). The upload should be as fast as possible and the images are placed in an new and correctly named folder.
+A volunteer want to upload the images available in a folder to their collection on their
+project's storage. They want ongoing status of the upload as it progresses and notification when
+it's completed (successful or not). The upload should be as fast as possible and the images are
+placed in an new and correctly named folder. If the upload fails, they should be prompted to
+retry the upload or to cancel.
 
-Stakeholders:
+**Stakeholders**
 - Volunteers that maintain cameras
 - Team leaders
 
+**Steps**
+1. The volunteer selects the top-level folder of the images to upload
+2. The volunteer selects the collection to upload the images to. If there's only one collection,
+   it's automatically selected
+3. The system checks for a previous upload from the local folder in the collection and:
+   1. proceeds to the next step if this is a new upload
+   2. displays the existing (folder) name of the upload and prompts the user to decide one of:
+      1. remove the current set of images and upload all the images in the selected folder
+      2. remove the previous upload folder completely and replace it with a new one
+      3. only upload the missing images
+4. The system checks that the user had permissions to perform the indicated action(s)
+   1. If they don't have the correct permissions, they are notified of the problem and
+      prompted to select another collection (returned to step 2)
+   2. If they have the correct permissions, they proceed to the next step
+5. The user is presented with a list of location names associated with the collection that was
+   previously selected (see reference 2 below for restrictions)
+   1. the user chooses the correct location and proceeds to the next step
+   2. the user cancels and is returned to step 1
+6. The user indicates that the upload should proceed and the system begins uploading the images
+   1. a progress count is displayed showing how many images were successfully uploaded
+   2. the total number of images to upload is displayed
+   3. a percent complete indicator is displayed
+   4. the collection name and upload name is displayed
+   5. a cancel control is available to stop the image upload (interrupted)
+7. The system takes action depending upon the success of the upload
+   1. if successful, the system proceeds to the next step
+   2. if canceled, the user is presented with a choice to resume the upload or abandon it
+      1. if canceled, the data already uploaded to the server is removed and the user proceeds to step 2.
+      2. if resumed, the upload continues as outlined in step 6., picking up where it left off
+8. Upon success, the system adds additional SPARCd files: the CAMTRAP files and the UploadMeta.json
+   to the correct location in the upload folder
+9. Once all the files are uploaded and the extra files created, the use is presented with a successfully
+   uploaded message. They are also given the choice to exit the upload feature or to upload another 
+   set of images
+   1. If they choose to exit the upload feature, they are returned to the initial state (eg: exit app, etc)
+   2. If they choose to upload another folder of images, they are returned to step 2
+
+**User Story References**
+1. [Upload a batch of images once back online](https://github.com/CulverLab/sparcd-requirements/wiki/User-Stories#story-f1--upload-a-batch-of-images-once-back-online)
+2. [Never expose the location of endangered species](https://github.com/CulverLab/sparcd-requirements/wiki/User-Stories#story-f4--never-expose-the-location-of-endangered-species)
