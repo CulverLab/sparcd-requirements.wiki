@@ -340,7 +340,7 @@ Acceptance criteria:
 
 ---
 
-###Species Identifier 5 - Paula
+### Species Identifier 5 - Paula
 
 When I come back from picking up an SD card with many images that have no species
 on it, I want to be able to assign all the images to a single species and then review
@@ -656,7 +656,7 @@ Acceptance criteria:
 
 ---
 
-### Reporter 2 — Boris `DRAFT`###
+### Reporter 2 — Boris `DRAFT`
 
 Boris is presenting the status of his project to stake holders. He knows that
 he will be asked many questions that dive down into the details of the project.
@@ -880,11 +880,11 @@ Acceptance criteria:
 
 ---
 
-### Trainer 1 - `DRAFT`
+### Trainer 1 - `TODO`
 
 I train people on how to use the software around uploading data, identifying species, and reporting
 
-### Trainer 2 - `DRAFT`
+### Trainer 2 - `TODO`
 
 I train people on how to follow the procedures for collecting and processing data
 
