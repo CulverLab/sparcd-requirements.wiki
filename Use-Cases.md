@@ -4,13 +4,24 @@
 
 This document presents Use Cases that reflect the personas defined in the associated [User Stories](https://github.com/CulverLab/sparcd-requirements/wiki/User-Stories) document. Use cases in this document can reflect the needs of more than one User Story persona.
 
-Within the broader scope of a overall functional needs, multiple use cases can be found. An example of this is the need to upload images. This larger Use Case for uploading images in the context of SPARCd could be broken down into: selecting images and uploading those images, recovery of failed uploads, removing failed uploads, and specifying species before upload Use Cases - for example.
+Within the broader scope of a overall functional needs, multiple use cases can be found.
+An example of this is the need to upload images.
+This larger Use Case in the context of SPARCd could be broken down into: selecting images and
+uploading those images, recovery of failed uploads, removing failed uploads, and specifying
+species before upload. Each one of these could be a separate use case.
 
-The term "Image" and "image" are used in singular and plural forms. This term indicates a SPARCd supported file type and should be taken literally and figuratively as the context makes clear. eg: using "image" to indicate single frame images and movies.
+The term "image" is used in singular and plural forms.
+This term indicates a SPARCd supported file type and should be taken literally and figuratively
+as the context makes clear.
+eg: using "image" to indicate single frame images and movies.
 
 ## Terminologies
 
-**Actor** - the hypothetical "user" that want to get something done. Can represent a human, a system, or something else. It should be clear what the actor is by being either explicitly stated, or through easy inference. For example. "insert the SD card" indicates the actor is a human (since, for SPARCd, machines aren't used to do this task).
+**Actor** - the hypothetical "user" that want to get something done.
+Can represent a human, a system, or something else.
+It should be clear what the actor is by being either explicitly stated, or through easy inference.
+For example. "insert the SD card" indicates the actor is a human
+(since, for SPARCd, machines aren't used to do this task).
 
 **Stakeholders** - any actors that have an interest in the specific use case.
 
@@ -51,11 +62,13 @@ This keeps all relevant cases near each other for easy reference.
 
 ### Upload Images - Case 1: New upload only
 
-A volunteer (user) wants to upload the SDD card images to their collection on the
-project's online S3-type storage. They want ongoing status of the upload as it progresses and notification when
-it's completed (successful or not). The upload should be as fast as possible with the images being
-placed in the correct folder, and the folder updated as needed. If the upload fails, the user should be
-prompted to retry the upload or to cancel the upload.
+A volunteer (user) wants to upload an SD card's images to their collection on the
+project's online S3-type storage.
+They want ongoing status of the upload as it progresses and notification when it's
+completed (successful or not).
+The upload should be as fast as possible with the images being placed in the correct
+folder, and the folder updated as needed.
+If the upload fails, the user should be prompted to retry the upload or to cancel the upload.
 
 **Stakeholders**
 - Volunteers that maintain cameras
