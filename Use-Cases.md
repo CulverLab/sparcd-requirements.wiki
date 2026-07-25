@@ -51,7 +51,7 @@ This keeps all relevant cases near each other for easy reference.
 
 ### Upload Images - Case 1: New upload only
 
-A volunteer (user) wants to upload the images available in a folder to their collection on the
+A volunteer (user) wants to upload the SDD card images to their collection on the
 project's online S3-type storage. They want ongoing status of the upload as it progresses and notification when
 it's completed (successful or not). The upload should be as fast as possible with the images being
 placed in the correct folder, and the folder updated as needed. If the upload fails, the user should be
@@ -78,21 +78,22 @@ prompted to retry the upload or to cancel the upload.
 5. The user is presented with a list of location names associated with the collection that was
    previously selected (see reference 2 below for restrictions)
    1. the user chooses the correct location and proceeds to the next step
-   2. the user cancels and is returned to step 1
-6. The user indicates that the upload should proceed and the system begins uploading the images
+   2. the user cancels and is returned to step 1.
+6. The user indicates that the upload should proceed and the system begins uploading all the images
+   in the indicated folder and any subfolders while maintaining that structure on the server
    1. a progress count is displayed showing how many images were successfully uploaded
    2. the total number of images to upload is displayed
    3. a percent complete indicator is displayed
    4. the collection name and upload name is displayed
-   5. a cancel control is available to stop the image upload (interrupted)
+   5. a cancel control is available to stop the image upload
 7. The system takes action depending upon the success of the upload
    1. if successful, the system proceeds to the next step
    2. if canceled, the user is presented with a choice to resume the upload or abandon it
-      1. if canceled, the data already uploaded to the server is removed and the user proceeds to step 2.
+      1. if abandoned, the data already uploaded to the server is removed and the user proceeds to step 2.
       2. if resumed, the upload continues as outlined in step 6., picking up where it left off
 8. Upon success, the system adds additional SPARCd files: the CAMTRAP files and the UploadMeta.json
    to the correct location in the upload folder
-9. Once all the files are uploaded and the extra files created, the use is presented with a successfully
+9. Once all the files are uploaded and the extra files created, the user is presented with a successfully
    uploaded message. They are also given the choice to exit the upload feature or to upload another 
    set of images
    1. If they choose to exit the upload feature, they are returned to the initial state (eg: exit app, etc)
