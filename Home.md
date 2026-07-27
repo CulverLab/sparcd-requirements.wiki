@@ -16,7 +16,7 @@ A series of documents are being written to define and clarify the various needs 
 stakeholders. These documents are living documents and are subject to additions and changes as the
 formalization process moves along.
 
-### Documentation
+## Documentation
 Refer to the [Pages](#pages) section below for links to the actual documents described here.
 
 The following documents are in the proposed order of reading. 
