@@ -66,7 +66,7 @@ Acceptance criteria:
 - Given a set of images from one SD card, when the upload completes, then all
   images from that batch are stored in and retrievable from the target collection.
 - The upload can be started without a continuous connection during capture —
-  no network is required until Frank chooses to upload. [**Chris - this needs clarification**]
+  no network is required until Frank chooses to upload. [**Chris comment: this needs clarification**]
 - A batch that only partially transfers is not presented as a completed
   upload.
 - Has a clear indicator when offline and unable to upload images
@@ -109,7 +109,7 @@ Acceptance criteria:
 Acceptance criteria:
 - Given images of a species designated as sensitive, when they are uploaded,
   then their precise location is not visible to anyone outside the authorized
-  members of that collection. [**Chris - we also may not want to show the location to**
+  members of that collection. [**Chris comment: we also may not want to show the location to**
   **members of the collection that are just tagging images (and others?)**]
 - Precise sensitive-species locations do not appear in any export, report, or
   view accessible to unauthorized users.
@@ -227,7 +227,7 @@ He identifies species in new uploads and confirms species already identified
 in existing uploads, or through AI. He works on a small screen and needs to zoom and pan to catch
 everything. When he finishes, he wants to tell the camera's maintainer what
 he did and anything notable he found, and he has ideas for new features and
-species that he wants to get to the admins. [**Chris - this last part of the sentence**
+species that he wants to get to the admins. [**Chris comment - this last part of the sentence**
 **can be a separate user**]
 
 #### Story H1 — Examine images closely to catch every species
@@ -467,7 +467,7 @@ Acceptance criteria:
 ---
 
 ### Species Identifier 11 - Chang `TODO`
-[**Chris: I think this first one is already covered by [Frank](User-Stories#field-worker-1--frank)**]
+[**Chris comment: I think this first one is already covered by [Frank](User-Stories#field-worker-1--frank)**]
 Super quick, reliable, way to upload images and get them up onto the backend storage without identifying species.
 
 Have internet speed checks for reference point & have a list of what to do and not to do
@@ -534,7 +534,7 @@ Acceptance criteria:
 Todd is a project leader. He maintains cameras and identifies species like the
 others, but he also supports other volunteers with their cameras, locations,
 and SPARCd questions, and he manages the collections his team is responsible
-for. [**Chris - Question: is Todd the owner of collections or can it be others and**
+for. [**Chris question: is Todd the owner of collections or can it be others and**
 **Todd can assign owners?**]
 
 #### Story T1 — Access the collections his team is responsible for
