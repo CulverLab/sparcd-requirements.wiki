@@ -467,7 +467,7 @@ Acceptance criteria:
 ---
 
 ### Species Identifier 11 - Chang `TODO`
-
+[**Chris: I think this first one is already covered by [Frank](User-Stories#field-worker-1--frank)**]
 Super quick, reliable, way to upload images and get them up onto the backend storage without identifying species.
 
 Have internet speed checks for reference point & have a list of what to do and not to do
@@ -866,7 +866,7 @@ Acceptance criteria:
 Raj represents an agency considering SPARCd for their own citizen-science
 project and wants to evaluate whether it fits.
 
-#### Story P1 — Evaluate SPARCd for a new project `DRAFT`
+#### Story RAJ1 — Evaluate SPARCd for a new project `DRAFT`
 
 > As an agency partner, I want to explore what SPARCd does and how it would
 > serve my own project, so that I can decide whether to adopt it.
@@ -894,7 +894,7 @@ I train people on how to follow the procedures for collecting and processing dat
 
 Sam is a developer who wants to contribute code to the SPARCd software project.
 
-#### Story P2 — Contribute code to the project `DRAFT`
+#### Story SAM1 — Contribute code to the project `DRAFT`
 
 > As a prospective contributor, I want to understand how to build, run, and
 > contribute to SPARCd, so that I can submit improvements.
@@ -909,7 +909,7 @@ Acceptance criteria:
 
 Grace is a private individual who wants to contribute money to the project.
 
-#### Story P3 — Contribute money as an individual `DRAFT`
+#### Story GRA1 — Contribute money as an individual `DRAFT`
 
 > As an individual supporter, I want a clear way to donate to the project, so
 > that I can help fund its work.
@@ -921,11 +921,11 @@ Acceptance criteria:
 - She can understand, at least in general terms, what the project does with
   support.
 
-### Story P4 - NGO Partner — Nadia `DRAFT`
+### NGO Partner — Nadia `DRAFT`
 
 Nadia represents an NGO that might fund or partner with the project.
 
-#### Story P5 — Explore funding or partnership `DRAFT`
+#### Story NAD1 - Explore funding or partnership`DRAFT`
 
 > As an NGO representative, I want to understand partnership and funding
 > options and the project's impact, so that I can decide whether to engage.
