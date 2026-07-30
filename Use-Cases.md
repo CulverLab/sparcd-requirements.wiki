@@ -78,6 +78,7 @@ the app should make a best attempt to remain running until the upload is complet
 **Stakeholders**
 - Volunteers that maintain cameras
 - Team leaders
+- Data security personnel and policies
 
 **Steps**
 1. The volunteer selects the top-level folder of the images to upload
@@ -127,3 +128,4 @@ the app should make a best attempt to remain running until the upload is complet
 **User Story References**
 1. [Upload a batch of images once back online](https://github.com/CulverLab/sparcd-requirements/wiki/User-Stories#story-f1--upload-a-batch-of-images-once-back-online)
 2. [Never expose the location of endangered species](https://github.com/CulverLab/sparcd-requirements/wiki/User-Stories#story-f4--never-expose-the-location-of-endangered-species)
+3. [Log out in idle](https://github.com/CulverLab/sparcd-requirements/wiki/User-Stories#story-bru1---automatically-log-out-users-after-a-time-period)
