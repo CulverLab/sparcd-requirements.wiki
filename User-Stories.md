@@ -56,6 +56,9 @@ working, and makes any fixes needed. Some of his cameras sit in areas with
 endangered species, and he is anxious about accidentally exposing their
 locations.
 
+`DRAFT` He wants to have the apps he uses automatically log out when he leaves
+it idle, but not when a long running task is running.
+
 #### Story F1 — Upload a batch of images once back online
 
 > As a field worker, I want to upload the images from an SD card after I
@@ -120,6 +123,25 @@ Acceptance criteria:
 
 *(Story F4 is the legitimate-user counterpart to the poacher and malicious-actor
 misuse cases below; the protections are specified there in adversarial terms.)*
+
+#### Story F5 — Log out automatically `DRAFT`
+
+> As Field Worker that is uploading images in a public area I want the app to automatically log
+> me out whenever I accidentally leave it open and idle. I don't want it to log me out when
+> it's running a long task because I don't want to have to monitor it. If I idle the machine I
+> want apps to pick up where they left off when the machine is no longer idled (eg: I close the
+> laptop lid, change locations, and open the lid again)
+
+Acceptance criteria:
+- The app automatically logs me out after I haven't interacted with it for a time unless a long running
+  task is being worked on
+- If there's a long running task, I want the results of that task to be available and to pick up where I
+  left off without the idle timeout logging me out.
+- If I idle the machine, I want the apps to resume the long running task automatically when the machine is
+  no longer idled
+- I don't want the machine's own idle detection, such as a screen saver, interrupt a long running
+  task. If that is not supported, I want the task to resume as soon as the OS's interruption is finished.
+  (eg: resume when the screen saver is dismissed)
 
 ---
 
