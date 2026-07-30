@@ -70,6 +70,11 @@ The upload should be as fast as possible with the images being placed in the cor
 folder, and the folder updated as needed.
 If the upload fails, the user should be prompted to retry the upload or to cancel the upload.
 
+Being idle during a long upload should not cause auto-logout. The OS should not enter an idle state
+either, if possible (this is browser dependent). If the OS is idled, the upload should resume as
+soon as the machine exits idle state. If the machine's idle state causes an attempt to close the app,
+the app should make a best attempt to remain running until the upload is completed.
+
 **Stakeholders**
 - Volunteers that maintain cameras
 - Team leaders
@@ -111,6 +116,13 @@ If the upload fails, the user should be prompted to retry the upload or to cance
    set of images
    1. If they choose to exit the upload feature, they are returned to the initial state (eg: exit app, etc)
    2. If they choose to upload another folder of images, they are returned to step 2
+10. If the machine attempts to enter an idle state, the app should make an effort to prevent that until
+    all the images and associated files are uploaded
+11. If left idle and not pre-processing or uploading images, the app should auto-logout the user after
+    a predefined time period.
+    1. When pre-processing or uploading images, the auto-logout should be disabled.
+    2. When the upload of images has completed, the successful or unsuccessful status of the upload is
+       communicated to the user in a way that allows them to see the result.
 
 **User Story References**
 1. [Upload a batch of images once back online](https://github.com/CulverLab/sparcd-requirements/wiki/User-Stories#story-f1--upload-a-batch-of-images-once-back-online)
