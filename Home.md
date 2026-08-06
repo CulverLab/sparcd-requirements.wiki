@@ -87,3 +87,12 @@ or reformatting a document.
 
 - **[Use Cases](Use-Cases)** - Functional units that describe steps to take to
   accomplish a task
+
+- **[Start Here](Start-Here)** `DRAFT` — a review comparing the current tools
+  against the agreed user stories; read this page first.
+
+- **[Where We Stand](Where-We-Stand)** `DRAFT` — story-by-story status: what
+  works today and what is missing.
+
+- **[Questions To Decide](Questions-To-Decide)** `DRAFT` — open decisions
+  (Q1–Q24) where stories conflict or a term was never defined.
