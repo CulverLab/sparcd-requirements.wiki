@@ -53,22 +53,23 @@ Bruno is concerned about data security in apps deployed to the team. He doesn't 
 to expose confidential or can be used to identify camera locations, species, or other team
 members.
 
-#### Story BRU1 - Automatically log out users after a time period
+#### Story BRU1 - Automatically ~~log out users~~ do something after a time period
 
-> As a person responsible for data security, I want apps that are idle for a fixed period of
-> time to automatically log users out completely. Processes that are long running don't log
+> As a person responsible for data security, ~~I want apps that are idle for a fixed period of
+> time to automatically log users out completely.~~ Processes that are long running don't log
 > the user out after the elapsed time period, but require a password confirmation when they
 > are completed behind a screen that obfuscates or hides the page regardless of the success
 > or failure of that operation
 
 Acceptance criteria:
-- After a configured period of idle time the user is automatically logged out unless they are
-  running a long-running function
-- If the user is running a long running function, the page is obfuscated and the user needs to
-  confirm their password before being allowed to continue. Status information and other meaningful
+- ~~After a configured period of idle time the user is automatically logged out unless they are
+  running a long-running function~~
+- If the user is running a long running function, the page is obfuscated and the user needs perform an action ~~to
+  confirm their password~~ before being allowed to continue. Status information and other meaningful
   information can be displayed over the obfuscation.
 - The apps should allow the use of credential managers to auto-populate fields. The policy to allow
-  the use of credential managers is beyond the scope of the app and is an organizational decision
+  the use of credential managers is beyond the scope of the app and is an organizational decision. In other
+  words, it shouldn't dis-allow the browser from performing its actions
 
 ---
 
