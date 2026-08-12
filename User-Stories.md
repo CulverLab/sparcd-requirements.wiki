@@ -53,11 +53,11 @@ Bruno is concerned about data security in apps deployed to the team. He doesn't 
 to expose confidential or can be used to identify camera locations, species, or other team
 members.
 
-#### Story BRU1 - Automatically ~~log out users~~ do something after a time period
+#### Story BRU1 - Automatically ~~log out users~~ [**do something**] after a time period
 
 > As a person responsible for data security, ~~I want apps that are idle for a fixed period of
 > time to automatically log users out completely.~~ Processes that are long running don't log
-> the user out after the elapsed time period, but require a password confirmation when they
+> the user out after the elapsed time period, but require a ~~password confirmation~~ [**user action**] when they
 > are completed behind a screen that obfuscates or hides the page regardless of the success
 > or failure of that operation
 
