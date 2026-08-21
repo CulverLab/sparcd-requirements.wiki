@@ -59,6 +59,10 @@ lose it?
 _Who should weigh in:_ the project director and whoever owns the security
 policy this comes from; the answer affects every volunteer.
 
+✅   **Resolution: don't logout - let computer, S3, other policies manage when to log out**
+
+See discussion [#9](https://github.com/orgs/CulverLab/discussions/9) for more information
+
 ### Q4. When a new upload overlaps an older one, may it replace it?
 
 The existing written-out procedure offers "replace the previous upload" as an
