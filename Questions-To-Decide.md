@@ -28,6 +28,12 @@ cannot be built at all.
 _Who should weigh in:_ the project director, plus whoever is responsible for
 endangered-species policy.
 
+✅   **Resolution: Don't display location coordinate values. Name, ID, and elevation are OK to show**
+
+Fixed: [PR #51](https://github.com/CulverLab/sparcd-exploration/pull/51)
+
+Outstanding questions: [Discussion #26](https://github.com/orgs/CulverLab/discussions/26)
+
 ### Q2. Is the debris left behind by a failed upload "real data"?
 
 AL2 says that after a retry the collection holds exactly one upload, with no
