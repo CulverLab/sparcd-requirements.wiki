@@ -792,6 +792,39 @@ Acceptance criteria:
 - A message can have additional users added on a reply or forwarding
 
 ---
+### Administrator — Jorge Jr.
+
+Jorge Jr. is responsible for maintaining the official species and location
+information used across SPARCd. While many people use the application, only
+administrators should be able to change shared records or access restricted
+administrative details.
+
+#### Story J1 — Manage species and locations
+
+> As an administrator, I want to add and edit species and location records and
+> mark locations as active or retired, so that users have accurate choices while
+> protected administrative information remains restricted.
+
+Acceptance criteria:
+
+- An administrator can add a species to the official species list.
+- An administrator can edit an existing species record, including its common
+  and scientific names.
+- An administrator can add a new location and its associated details.
+- An administrator can correct or update the details of an existing location.
+- An administrator can mark a location as active or retired.
+- Active locations are available for assigning new uploads.
+- Retired locations are not available for new uploads but remain connected to
+  historical images, uploads, and reports.
+- Changes to a species or location do not remove, corrupt, or break links to
+  existing data.
+- Administrator-only details are not visible or editable by common users.
+- Common users cannot add, edit, retire, or reactivate official species or
+  location records.
+- The system records which administrator made each change and when it was made.
+
+---
+
 
 ### Outside Expert — Jane
 
