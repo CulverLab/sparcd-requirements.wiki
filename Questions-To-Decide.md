@@ -227,6 +227,7 @@ need a location.
 
 _Who should weigh in:_ field workers, who know how a real evening's work looks.
 
+The resolution below is the historic and definition of one upload.
 ✅   **Resolution: it is one SD card's worth of data. One upload directly ties to one camera and one visit to get the SD card**
 
 ### Q16. Which kinds of files count as images?
@@ -238,6 +239,8 @@ other kinds of video should be accepted has never been decided.
 _Who should weigh in:_ field workers and whoever knows what the cameras
 produce.
 
+See [Discussion #39](https://github.com/orgs/CulverLab/discussions/39) for the poll and more information
+
 ### Q17. What makes a retry "the same upload"?
 
 Is it the same memory card, the same destination, or a label given at the first
@@ -245,6 +248,8 @@ attempt? AL2's rule that a retry goes to the same place, and that the result
 is one upload rather than two, cannot be checked without an answer.
 
 _Who should weigh in:_ the project director.
+
+See [Discussion 40](https://github.com/orgs/CulverLab/discussions/40) for the poll and more information
 
 ### Q18. Is the species list one shared list, or one per collection — and may people record a species that is not on it?
 
@@ -276,6 +281,8 @@ that is the collaboration model we want has not been decided.
 
 _Who should weigh in:_ identifiers and collection leads.
 
+See [Discussion #41](https://github.com/orgs/CulverLab/discussions/41) for the poll on this question
+
 ### Q21. Should starting the next card quietly keep the previous card's choices?
 
 After finishing one card, the upload tool carries the collection, camera
@@ -284,6 +291,8 @@ saying so. It saves typing and it can silently attach the wrong place to a
 card.
 
 _Who should weigh in:_ field workers who do several cards in a sitting.
+
+See [Discussion #42](https://github.com/orgs/CulverLab/discussions/42) for the poll on this question
 
 ### Q22. What should disconnecting mean — keep your local upload records, or clear them?
 
@@ -295,6 +304,8 @@ one)? "Disconnect" needs one agreed meaning.
 
 _Who should weigh in:_ the project director; anyone who shares a laptop should
 be asked what they expect.
+
+See [Discussion #43](https://github.com/orgs/CulverLab/discussions/43) for the poll on this question
 
 ### Q23. How long must original images be kept, and what must a record of a change contain?
 
