@@ -46,6 +46,8 @@ has agreed that.
 _Who should weigh in:_ the project director, plus whoever answers for data
 integrity.
 
+✅   **Resolution: any leftovers are removed from detection by the apps but are available via S3 history **
+
 Discussion: [discussion 28](https://github.com/orgs/CulverLab/discussions/28)
 
 ### Q3. Automatic logout is drafted, staying logged in is preferred — and what happens to unpublished work when a logout hits?
@@ -74,6 +76,8 @@ upload or sets it aside and keeps it, and who is allowed to make that call — t
 person uploading, the collection lead, or an administrator only.
 
 _Who should weigh in:_ the project director and collection leads.
+
+✅   **Resolution: only files that weren't uploaded will be uploaded. S3 uploads need to be atomic and complete **
 
 Discussion: [discussion 28](https://github.com/orgs/CulverLab/discussions/28)
 
