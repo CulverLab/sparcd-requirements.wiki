@@ -46,7 +46,7 @@ has agreed that.
 _Who should weigh in:_ the project director, plus whoever answers for data
 integrity.
 
-✅   **Resolution: any leftovers are removed from detection by the apps but are available via S3 history **
+✅   **Resolution: any leftovers are removed from detection by the apps but are available via S3 history**
 
 Discussion: [discussion 28](https://github.com/orgs/CulverLab/discussions/28)
 
@@ -77,7 +77,7 @@ person uploading, the collection lead, or an administrator only.
 
 _Who should weigh in:_ the project director and collection leads.
 
-✅   **Resolution: only files that weren't uploaded will be uploaded. S3 uploads need to be atomic and complete **
+✅   **Resolution: only files that weren't uploaded will be uploaded. S3 uploads need to be atomic and complete**
 
 Discussion: [discussion 28](https://github.com/orgs/CulverLab/discussions/28)
 
@@ -140,6 +140,8 @@ the laptop restarts, or for weeks in the field?
 
 _Who should weigh in:_ the project director, plus the identifiers who actually
 want to work this way.
+
+✅   **Resolution: this has been implemented in [Pull Request #78](https://github.com/CulverLab/sparcd-exploration/pull/78)**
 
 ---
 
@@ -224,6 +226,8 @@ must do, including the warning during upload that tells you which cards still
 need a location.
 
 _Who should weigh in:_ field workers, who know how a real evening's work looks.
+
+✅   **Resolution: it is one SD card's worth of data. One upload directly ties to one camera and one visit to get the SD card**
 
 ### Q16. Which kinds of files count as images?
 
