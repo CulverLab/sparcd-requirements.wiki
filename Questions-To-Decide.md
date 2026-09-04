@@ -46,6 +46,8 @@ has agreed that.
 _Who should weigh in:_ the project director, plus whoever answers for data
 integrity.
 
+Discussion: [discussion 28](https://github.com/orgs/CulverLab/discussions/28)
+
 ### Q3. Automatic logout is drafted, staying logged in is preferred — and what happens to unpublished work when a logout hits?
 
 Work has been drafted to log people out when they sit idle, and there is also a
@@ -72,6 +74,8 @@ upload or sets it aside and keeps it, and who is allowed to make that call — t
 person uploading, the collection lead, or an administrator only.
 
 _Who should weigh in:_ the project director and collection leads.
+
+Discussion: [discussion 28](https://github.com/orgs/CulverLab/discussions/28)
 
 ### Q5. How does a person's name get reliably attached to their work?
 
