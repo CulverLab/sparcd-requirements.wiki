@@ -803,6 +803,16 @@ Acceptance criteria:
   the reply as well as Jorge
 - A message can have additional users added on a reply or forwarding
 
+#### Story J5 - Ability to lookup who downloaded an image and what that image is
+
+> As an administrator, I need to be able to find out who has downloaded which images and when so
+> that I can perform an audit
+
+Acceptance criteria:
+- I am able to find out who has downloaded a particular image and when
+- I am able to find out who has downloaded images from a collection and which images
+were downloaded and when each one was downloaded
+
 ---
 ### Administrator — Jorge Jr.
 
