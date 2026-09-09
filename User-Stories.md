@@ -628,6 +628,18 @@ Acceptance criteria:
 - The stored collection-related information is updated in any JSON, CSV, and other files, to 
   match the new collection
 
+#### Story T6 — Able to "remove" failed uploads that are abandoned
+
+NOTE: it's up to the S3 configuration to determine if deleted files are actually permanently
+deleted, or are just main unavailable but restorable.
+
+> As a lead I need to be find and remove uploads that were abandoned. An abandoned upload can
+  happen when an upload is started but it's the wrong images or for some other reason
+
+Acceptance criteria:
+- I am able to detect abandoned uploads
+- I am able to "delete" these uploads
+
 ---
 
 ### Reporter 1 — Francine
