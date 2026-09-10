@@ -239,6 +239,8 @@ other kinds of video should be accepted has never been decided.
 _Who should weigh in:_ field workers and whoever knows what the cameras
 produce.
 
+✅   **Resolution: only JPEG and MP4 files are supported**
+
 See [Discussion #39](https://github.com/orgs/CulverLab/discussions/39) for the poll and more information
 
 ### Q17. What makes a retry "the same upload"?
@@ -248,6 +250,9 @@ attempt? AL2's rule that a retry goes to the same place, and that the result
 is one upload rather than two, cannot be checked without an answer.
 
 _Who should weigh in:_ the project director.
+
+✅   **Resolution: An upload is represented by one set of files on one SD card (or equivalent). Reuse of a card
+                   represents a new upload since the files have changed**
 
 See [Discussion 40](https://github.com/orgs/CulverLab/discussions/40) for the poll and more information
 
@@ -291,6 +296,8 @@ saying so. It saves typing and it can silently attach the wrong place to a
 card.
 
 _Who should weigh in:_ field workers who do several cards in a sitting.
+
+✅   **Resolution: Clear the choices for now and revisit later with users of the app on behavior they want**
 
 See [Discussion #42](https://github.com/orgs/CulverLab/discussions/42) for the poll on this question
 
