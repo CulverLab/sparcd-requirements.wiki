@@ -196,6 +196,7 @@ Acceptance criteria:
   species tags she assigned — no separate, later tagging step is required.
 - If she uploads without tagging some images, those images are still accepted
   and are simply marked as untagged.
+- Able to filter images to target images of interest by tagged status, time, date, name, and species
 
 #### Story A2 — Specify the camera location while uploading
 
