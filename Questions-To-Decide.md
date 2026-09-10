@@ -286,6 +286,8 @@ that is the collaboration model we want has not been decided.
 
 _Who should weigh in:_ identifiers and collection leads.
 
+✅   **Resolution: Yes, more than one person can tag an uploaded set of images at the same time**
+
 See [Discussion #41](https://github.com/orgs/CulverLab/discussions/41) for the poll on this question
 
 ### Q21. Should starting the next card quietly keep the previous card's choices?
