@@ -47,13 +47,15 @@ Statuses:
 
 ## Primary personas
 
-### Data Security - Bruno `DRAFT`
+### Data Security - Bruno `RETIRED`
 
 Bruno is concerned about data security in apps deployed to the team. He doesn't want apps
 to expose confidential or can be used to identify camera locations, species, or other team
 members.
 
 #### Story BRU1 - Automatically ~~log out users~~ [**do something**] after a time period
+
+**Retired 2026-09-17.** Automatic logout and re-verifying the user were rejected: see the [Q3 resolution](https://github.com/CulverLab/sparcd-requirements/wiki/Questions-To-Decide) and [Discussion #9](https://github.com/orgs/CulverLab/discussions/9). The text is kept for history.
 
 > As a person responsible for data security, ~~I want apps that are idle for a fixed period of
 > time to automatically log users out completely.~~ Processes that are long running don't log
