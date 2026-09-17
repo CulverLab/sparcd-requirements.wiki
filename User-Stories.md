@@ -285,6 +285,8 @@ Acceptance criteria:
   identifications are saved and visible to others with access.
 - An image can carry more than one species when more than one is present.
 - His identifications are attributed to him.
+- More than one person can identify species in the same upload at the same
+  time, and nobody's saved work is lost. (Q20)
 
 #### Story H3 — Confirm species already identified in existing uploads
 
