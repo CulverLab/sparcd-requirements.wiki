@@ -102,7 +102,9 @@ Acceptance criteria:
   upload.
 - Has a clear indicator when offline and unable to upload images
 - Is able to restart an incomplete upload starting where it left off
-- Uploads only the image files on the SD card
+- Uploads only the JPEG and MP4 files on the SD card (Q16)
+- An image without a usable timestamp is still uploaded; its capture time is
+  estimated, flagged as estimated, and can be corrected later (Q25)
 
 #### Story F2 — Identify the location of each SD card's images
 
