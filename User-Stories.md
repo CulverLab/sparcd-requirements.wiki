@@ -165,7 +165,7 @@ as a trail camera maintainer. She additionally like to look at the images to get
 a preview of the species captures as well as to see if anything is preventing the
 camera from getting the best images possible.
 
-#### Story F1 — Check images at camera site
+#### Story C1 — Check images at camera site
 
 > As a former researcher I want to be able to easily review images using a standard
 > criteria to determine what I've captured is within operational parameters.
