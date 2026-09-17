@@ -766,8 +766,11 @@ Acceptance criteria:
   location, then the change is reflected in the choices users see.
 - A change does not corrupt or lose existing data that referenced the prior
   configuration.
-- Jorge can designate a species or location as sensitive so that its precise
-  location is protected (supports Frank's F4).
+- The coordinates of every location are hidden from anyone who does not hold
+  the coordinates permission. Name, ID, and elevation are always shown. No
+  location needs to be marked as sensitive. (Q6, Q10, Q11; supports Frank's F4)
+- Jorge can mark a species as sensitive so that identifications of it trigger
+  the notices in HEC1 and the stricter handling in AI3.
 
 #### Story J2 — Add collections and manage their owners
 
