@@ -95,6 +95,10 @@ be confirmed.
 _Who should weigh in:_ the project director and the administrator who maintains
 the system.
 
+✅   **Resolution: A person's identity is the username of the storage account they connect with**
+
+Source: the suggestion above, and the per-user storage keys confirmed in [Discussion #7](https://github.com/orgs/CulverLab/discussions/7)
+
 ### Q6. What exactly counts as a "precise location" that must be hidden?
 
 Our wording protects the _precise_ location, which implies a rougher, safer
@@ -111,6 +115,10 @@ permissions themselves, not just inside the apps.
 
 _Who should weigh in:_ the project director and whoever is responsible for
 endangered-species policy; a biologist's judgement matters here.
+
+✅   **Resolution: "Precise location" means the coordinates. Coordinates are hidden everywhere from anyone who does not hold the coordinates permission. Name, ID, and elevation are shown**
+
+Source: the Q1 resolution, applied to every view, export, and report
 
 ---
 
@@ -157,6 +165,10 @@ change a volunteer's level, which is impossible until the levels have names.
 _Who should weigh in:_ the project director, collection leads and the
 administrator.
 
+✅   **Resolution: Four levels: read-only, collection member (may upload and identify), coordinates viewer, and administrator. A lead is a member who owns a collection and manages its members**
+
+Source: stories T2 and J2, [Discussion #9](https://github.com/orgs/CulverLab/discussions/9), the collection-level policies in [Discussion #45](https://github.com/orgs/CulverLab/discussions/45), and [exploration issue #202](https://github.com/CulverLab/sparcd-exploration/issues/202)
+
 ### Q10. Is "may see exact locations" a separate permission from "may identify species"?
 
 Our own security wording says being allowed to identify images must not by
@@ -168,6 +180,10 @@ This ties into the ongoing permissions discussion.
 _Who should weigh in:_ the project director and whoever owns endangered-species
 policy.
 
+✅   **Resolution: Yes. Seeing coordinates is a separate permission from identifying species, granted per collection**
+
+Source: the H2 security criterion, and the single-bucket, collection-level permissions agreed at the 2026-09-09 meeting
+
 ### Q11. Who decides that a species or a place is sensitive?
 
 Protecting sensitive locations assumes somebody has already marked them as
@@ -176,6 +192,10 @@ marking is changed later. Everything about location protection sits on top of
 this.
 
 _Who should weigh in:_ the project director and the administrator.
+
+✅   **Resolution: An administrator, in the Admin app. No location needs to be marked, because all coordinates are hidden (Q6). An administrator marks a species as sensitive**
+
+Source: story J1
 
 ---
 
@@ -191,6 +211,10 @@ on this date" needs to exist, something new has to be built to hold it.
 _Who should weigh in:_ the project director and the identifiers who do review
 work.
 
+✅   **Resolution: Yes. A review records the reviewer and the date even when nothing changes**
+
+Source: the H3 acceptance criteria and the planning note on [US-012](https://github.com/CulverLab/sparcd-requirements/issues/57)
+
 ### Q13. Should people be able to see which images have already been reviewed?
 
 Reviewing is much harder if you cannot tell what has already been checked.
@@ -199,6 +223,10 @@ down and needs a yes or no before it counts as agreed.
 
 _Who should weigh in:_ the identifiers who do review work; the project director
 signs off.
+
+✅   **Resolution: Yes. Reviews are recorded (Q12), so the tools show which images have been reviewed**
+
+Source: follows from Q12
 
 ---
 
@@ -213,6 +241,10 @@ enlarges about six times, or ten times full-screen — confirming that is the
 target would be enough to close this.
 
 _Who should weigh in:_ identifiers who work on older or smaller laptops.
+
+✅   **Resolution: The current behaviour is the target: about six times enlargement, ten times in full screen, on the laptops volunteers use today**
+
+Source: the proposal above, unchallenged since 2026-08-06
 
 ---
 
@@ -265,6 +297,10 @@ tied to a collection. These cannot both be right.
 _Who should weigh in:_ the administrator who maintains the species list, plus
 identifiers.
 
+✅   **Resolution: One shared official list. People may type in a species that is not on it as a request**
+
+Source: the tools as built, and [Discussion #99](https://github.com/orgs/CulverLab/discussions/99), which treats the official list as one list
+
 ### Q19. Are counts of animals required on a new identification, and how does a count get recorded at all?
 
 H3 says that reviewing shows existing species _and counts_. Nothing
@@ -273,6 +309,10 @@ from the written set.
 
 _Who should weigh in:_ identifiers and whoever uses the resulting data for
 analysis.
+
+✅   **Resolution: A count is typed before the species key**
+
+Source: [exploration issue #184](https://github.com/CulverLab/sparcd-exploration/issues/184) and [PR #247](https://github.com/CulverLab/sparcd-exploration/pull/247)
 
 ---
 
@@ -316,6 +356,10 @@ be asked what they expect.
 
 See [Discussion #43](https://github.com/orgs/CulverLab/discussions/43) for the poll on this question
 
+✅   **Resolution: Ask at login whether to keep local data on this computer**
+
+Source: [Discussion #43](https://github.com/orgs/CulverLab/discussions/43); the work is tracked in [exploration issue #262](https://github.com/CulverLab/sparcd-exploration/issues/262)
+
 ### Q23. How long must original images be kept, and what must a record of a change contain?
 
 The security rules say original data is never destroyed and changes are traceable to who
@@ -326,6 +370,10 @@ altered.
 _Who should weigh in:_ the project director and whoever answers for the
 project's data long-term.
 
+✅   **Resolution: Originals are kept indefinitely and nothing is destroyed. A record of a change holds who, when, and what, and ordinary users cannot edit it**
+
+Source: the Q2 resolution, the audit criterion in story J1, and the planning note on [US-016](https://github.com/CulverLab/sparcd-requirements/issues/61)
+
 ### Q24. Are law enforcement and border patrol threats, stakeholders, or simply out of scope?
 
 The source material lists them alongside poachers. Some of them may in reality
@@ -334,6 +382,19 @@ should be built for either until this is settled.
 
 _Who should weigh in:_ the project director; likely needs a conversation
 outside the team.
+
+✅   **Resolution: Out of scope for this release**
+
+Source: not raised by anyone since 2026-08-06
+
+### Q25. Should an image with no usable timestamp be uploaded?
+
+Some cameras write no capture time, or a wrong one. Refusing those images loses
+data; accepting them silently puts wrong times into reports.
+
+✅   **Resolution: Yes. The image is uploaded, its capture time is estimated and flagged as estimated, and it can be corrected later**
+
+Source: [Discussion #8](https://github.com/orgs/CulverLab/discussions/8) and [exploration PR #237](https://github.com/CulverLab/sparcd-exploration/pull/237)
 
 ---
 
